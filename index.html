@@ -24982,21 +24982,16 @@ footer.gc-footer .footer-made:hover img {
   pointer-events: none;
 }
 
-.game-card-watermark {
+.game-card-pad {
   position: absolute;
-  right: -14px;
-  bottom: -30px;
+  right: 22px;
+  bottom: 54px;
   z-index: 0;
-  color: transparent;
-  font-family: "PF Din", "Jost", sans-serif;
-  font-size: 156px;
-  font-weight: 900;
-  line-height: 0.72;
-  letter-spacing: -0.06em;
-  opacity: 0.85;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  width: 158px;
+  height: auto;
+  color: rgba(255, 255, 255, 0.13);
+  filter: drop-shadow(0 0 24px rgba(255, 106, 19, 0.12));
   pointer-events: none;
-  user-select: none;
 }
 
 .game-card-copy {
@@ -25182,10 +25177,10 @@ footer.gc-footer .footer-made:hover img {
     font-size: 10px;
   }
 
-  .game-card-watermark {
-    right: 34px;
-    bottom: -32px;
-    font-size: 190px;
+  .game-card-pad {
+    right: 38px;
+    bottom: 60px;
+    width: 220px;
   }
 }
 
@@ -25249,10 +25244,8 @@ footer.gc-footer .footer-made:hover img {
     font-size: 8px;
   }
 
-  .game-card-watermark {
-    right: -10px;
-    bottom: -22px;
-    font-size: 112px;
+  .game-card-pad {
+    display: none;
   }
 
   .strip-card--game .strip-badge {
@@ -27212,7 +27205,13 @@ function flipPopup(id){
   </article>
 
   <a class="strip-card strip-card--game" href="game-center/" target="_blank" rel="noopener">
-    <span class="game-card-watermark" aria-hidden="true">MFL</span>
+    <svg class="game-card-pad" viewBox="0 0 160 104" fill="none" aria-hidden="true">
+      <path d="M48 27h64c19 0 34 14 38 33l6 23c3 13-11 22-21 14l-23-18H48L25 97c-10 8-24-1-21-14l6-23c4-19 19-33 38-33Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M45 53h18M54 44v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="113" cy="49" r="3" fill="currentColor"/>
+      <circle cx="124" cy="58" r="3" fill="currentColor"/>
+      <path d="M70 76h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
     <span class="game-card-copy">
       <span class="game-card-kicker"><i aria-hidden="true"></i> MFL Game Center</span>
       <span class="game-card-title">Игровой<br><em>центр</em></span>
