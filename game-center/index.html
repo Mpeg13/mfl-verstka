@@ -1170,12 +1170,15 @@ button {
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.game-open:hover {
-  background: currentColor;
+.game-open:hover,
+.game-open:focus-visible {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #08080a;
 }
 .game-open:hover span,
-.game-open:hover {
-  color: #0c0c0e;
+.game-open:focus-visible span {
+  color: #08080a;
 }
 
 .game-card--fantasy {
