@@ -4,6 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Игровой центр — Winline Медиафутбольная лига</title>
+  <script>
+  try {
+    if (new URLSearchParams(window.location.search).get('preview') === '1') {
+      document.documentElement.classList.add('is-device-preview');
+    }
+  } catch (e) {}
+  </script>
   <meta name="description" content="Игровой центр МФЛ: один профиль и один вход во все игры лиги — Фэнтези, Winline Pick Battle, прогнозы на сезон и MFL.FAN.">
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
   <style>
@@ -2514,6 +2521,328 @@ button {
   }
 }
 
+/* ---------- Auth flow screens ---------- */
+
+.auth-body {
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-screen[hidden] {
+  display: none !important;
+}
+
+.auth-screen.is-active {
+  animation: auth-screen-in 0.22s ease both;
+}
+
+@keyframes auth-screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-helper {
+  display: flex;
+  justify-content: flex-end;
+  margin: -4px 0 14px;
+}
+
+.auth-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--orange);
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.auth-link:hover {
+  color: var(--white);
+}
+
+.auth-switch {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.auth-switch[hidden] {
+  display: none;
+}
+
+.auth-switch .auth-link {
+  margin-left: 4px;
+}
+
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.auth-back:hover {
+  color: var(--orange);
+}
+
+.auth-step {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--orange);
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.auth-screen-title {
+  margin: 0 0 10px;
+  color: var(--white);
+  font-family: "PF Din", "Jost", sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.auth-screen-lead {
+  max-width: 420px;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.auth-screen-lead b {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.auth-code {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 6px 0 20px;
+}
+
+.auth-code input {
+  width: 100%;
+  height: 62px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--white);
+  font-family: "PF Din", "Jost", sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  text-align: center;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.auth-code input:focus {
+  border-color: var(--orange);
+  background: rgba(255, 106, 19, 0.045);
+}
+
+.auth-resend {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.auth-success {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  padding: 18px 0 8px;
+  text-align: center;
+}
+
+.auth-success-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: #0b0b0d;
+  font-family: "PF Din", "Jost", sans-serif;
+  font-size: 34px;
+  font-weight: 900;
+  box-shadow: 0 18px 44px rgba(255, 106, 19, 0.28);
+}
+
+.auth-success .auth-step {
+  margin-bottom: 8px;
+}
+
+.auth-success .auth-screen-title {
+  margin-bottom: 12px;
+}
+
+.auth-success .auth-screen-lead {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.auth-success .btn {
+  align-self: center;
+  width: min(100%, 340px);
+}
+
+@media (max-width: 720px) {
+  .auth-body {
+    min-height: 0;
+  }
+
+  .auth-screen-title {
+    font-size: 30px;
+  }
+
+  .auth-code {
+    gap: 7px;
+  }
+
+  .auth-code input {
+    height: 54px;
+    font-size: 23px;
+  }
+
+  .auth-back {
+    margin-bottom: 18px;
+  }
+
+  .auth-success .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Auth: тёмный левый блок и акцентная кнопка «Создать» ---------- */
+
+.auth-aside {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 106, 19, 0.13), transparent 46%),
+    #0f0f14;
+  color: #ffffff;
+}
+
+.auth-aside .eyebrow {
+  color: var(--orange);
+}
+
+.auth-aside .eyebrow-dot {
+  background: var(--orange);
+  box-shadow: 0 0 10px rgba(255, 106, 19, 0.8);
+}
+
+.auth-aside h3 {
+  color: #ffffff;
+}
+
+.auth-aside p {
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.auth-one {
+  color: #ffffff;
+  opacity: 0.045;
+}
+
+.auth-games span {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.auth-aside .modal-close {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.auth-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 9px 10px 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.5);
+  text-align: left;
+}
+
+.auth-switch .auth-link {
+  min-height: 34px;
+  margin-left: 0;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 106, 19, 0.62);
+  border-radius: 999px;
+  background: rgba(255, 106, 19, 0.1);
+  color: var(--orange);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.auth-switch .auth-link:hover {
+  background: var(--orange);
+  color: #0b0b0d;
+}
+
+@media (max-width: 720px) {
+  .auth-aside {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .auth-switch {
+    padding: 8px 8px 8px 12px;
+  }
+}
+
 </style>
   <style>
 /* =====================================================================
@@ -2937,6 +3266,531 @@ button {
   }
 }
 
+/* =====================================================================
+   Шапка и подвал как на главной МФЛ 1.2
+   ===================================================================== */
+
+@media (min-width: 741px) {
+  body {
+    padding-top: 84px;
+  }
+
+  .site-header,
+  .header-inner {
+    height: 60px;
+  }
+
+  .header-inner.container {
+    width: min(1380px, calc(100vw - 64px));
+    padding: 0;
+    gap: 0;
+  }
+
+  .brand {
+    gap: 14px;
+  }
+
+  .brand-mfl img {
+    height: 44px;
+  }
+
+  .brand-winline img {
+    height: 30px;
+  }
+
+  .header-right {
+    gap: 20px;
+  }
+
+  .header-socials {
+    gap: 12px;
+  }
+
+  .header-socials img {
+    height: 22px;
+  }
+
+  .header-skeletons {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-skeletons svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .burger img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero {
+    margin-top: 0;
+  }
+
+  footer.gc-footer.site-footer {
+    margin: 24px 32px 32px;
+  }
+}
+
+@media (max-width: 740px) {
+  body {
+    padding-top: 94px;
+  }
+
+  .site-header,
+  .header-inner {
+    height: 37px;
+  }
+
+  .header-inner.container {
+    width: calc(100vw - 32px);
+    padding: 0;
+    gap: 0;
+  }
+
+  .brand {
+    gap: 20px;
+  }
+
+  .brand-mfl img {
+    height: 27px;
+  }
+
+  .brand-winline img {
+    height: 20px;
+  }
+
+  .header-right {
+    gap: 18px;
+  }
+
+  .header-socials {
+    display: flex;
+    gap: 18px;
+  }
+
+  .header-socials img {
+    height: 16px;
+  }
+
+  .header-skeletons {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header-skeletons svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .burger img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .hero {
+    margin-top: 0;
+  }
+
+  .mobile-menu {
+    top: 37px;
+  }
+
+  footer.gc-footer.site-footer {
+    margin: 24px 10px 20px;
+  }
+}
+
+/* ── Меню в шапке — визуально как на главной ──────────────────────── */
+@media (min-width: 741px) {
+  .mobile-menu {
+    top: calc(100% + 12px);
+    right: max(32px, calc((100vw - 1380px) / 2));
+    width: 344px;
+    max-width: calc(100vw - 24px);
+    padding: 8px;
+    gap: 2px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(255, 106, 19, 0.08), transparent 42%),
+      #0c0c10;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.58);
+  }
+
+  .mobile-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 10px 10px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.32);
+    font-family: "Jost", sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu-head b {
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  .mobile-menu-head em {
+    font-style: normal;
+  }
+
+  .mobile-menu a,
+  .mobile-menu-action {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.62);
+    font-family: "Jost", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-align: left;
+    text-transform: uppercase;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+
+  .mobile-menu a:hover,
+  .mobile-menu-action:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+  }
+
+  .mobile-menu a:last-child,
+  .mobile-menu-action:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-menu .orange-round {
+    min-height: 44px;
+    margin: 5px 0;
+    padding: 0 13px;
+    border-radius: 11px;
+    background: var(--orange);
+    color: #0b0b0d;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .mobile-menu .orange-round span {
+    display: inline;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+  }
+
+  .mobile-menu .orange-round:hover {
+    background: #ff7a2f;
+    color: #0b0b0d;
+  }
+
+  .mobile-menu-accent {
+    color: var(--orange) !important;
+  }
+}
+
+@media (max-width: 740px) {
+  .mobile-menu {
+    top: 37px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: calc(100vh - 47px);
+    padding: 8px;
+    gap: 2px;
+    overflow-y: auto;
+    border-radius: 0 0 22px 22px;
+  }
+
+  .mobile-menu a,
+  .mobile-menu-action {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+}
+
+</style>
+  <style>
+/* =====================================================================
+   МФЛ 1.2 — служебный переключатель версий
+   Три иконки в центре шапки + полноэкранный предпросмотр в iframe.
+   Это временный инструмент для локальной проверки; на публичной
+   странице его можно скрыть или удалить вместе с device-preview.js.
+   ===================================================================== */
+
+.device-switch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(10, 10, 13, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.device-switch__btn {
+  width: 34px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.device-switch__btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.device-switch__btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.device-switch__btn.is-active {
+  background: var(--color-orange, #ff6a13);
+  color: #0b0b0d;
+}
+
+.device-switch__btn:focus-visible {
+  outline: 2px solid var(--color-orange, #ff6a13);
+  outline-offset: 2px;
+}
+
+/* Внутри iframe-предпросмотра служебные элементы не нужны */
+.is-device-preview .device-switch,
+.is-device-preview #cookie-banner,
+.has-device-preview #cookie-banner {
+  display: none !important;
+}
+
+body.has-device-preview {
+  overflow: hidden;
+}
+
+/* ── Полноэкранный предпросмотр ───────────────────────────────────── */
+
+.device-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: rgba(4, 4, 4, 0.96);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.device-preview[hidden] {
+  display: none;
+}
+
+.device-preview__bar {
+  flex: 0 0 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 13, 0.82);
+}
+
+.device-preview__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.device-preview__kicker {
+  color: var(--color-orange, #ff6a13);
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.device-preview__title {
+  color: #ffffff;
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.device-preview__devices {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.device-preview__device {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.device-preview__device:hover {
+  color: #ffffff;
+}
+
+.device-preview__device.is-active {
+  background: var(--color-orange, #ff6a13);
+  color: #0b0b0d;
+}
+
+.device-preview__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-preview__hint {
+  color: rgba(255, 255, 255, 0.34);
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.device-preview__close {
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.device-preview__close:hover {
+  border-color: var(--color-orange, #ff6a13);
+  background: var(--color-orange, #ff6a13);
+  color: #0b0b0d;
+}
+
+.device-preview__stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 26px;
+}
+
+.device-preview__viewport {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.device-preview__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #040404;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+  transform-origin: top left;
+}
+
+.device-preview__frame.is-tablet {
+  border-radius: 22px;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.68),
+    0 0 0 8px #17171c,
+    0 0 0 9px rgba(255, 255, 255, 0.14);
+}
+
+.device-preview__frame.is-phone {
+  border-radius: 30px;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.68),
+    0 0 0 7px #17171c,
+    0 0 0 8px rgba(255, 255, 255, 0.14);
+}
+
+.device-preview__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #040404;
+}
+
+@media screen and (max-width: 920px) {
+  .device-switch {
+    display: none;
+  }
+
+  .device-preview__hint {
+    display: none;
+  }
+
+  .device-preview__bar {
+    padding: 0 14px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2978,9 +3832,10 @@ button {
       <a href="#predictions">Предсказания</a>
       <a href="#profile">Профиль</a>
       <a href="#how">Как это работает</a>
+      <a href="../placeholders/">Скелетоны/заглушки</a>
       <a class="mobile-menu-accent" href="https://mfl.life/tickets/" target="_blank" rel="noopener">Билеты ↗</a>
     </div>
-  </header>
+</header>
 
   <main>
     <section class="container hero">
@@ -3222,43 +4077,43 @@ button {
     </section>
   </main>
 
-  <footer class="site-footer">
+<footer class="gc-footer site-footer">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="data:image/png;base64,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" alt="МФЛ">
-          <span class="footer-brand-rule"></span>
-          <img class="footer-winline" src="data:image/png;base64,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" alt="Winline">
-          <p>Медиафутбольная лига.<br>Игровой центр · сезон 2027.</p>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAB2CAMAAAB77aRAAAAAwFBMVEVaWlrh4eEoKCikpKRubm1VVVSfn59wb26bm5vm5ube3t7j4+OXRhJcMht/f4CqqqtEQT4/P0A8PDwfHyAFBQUAAAC3t7eYmJgWFhanp6fGxsaGhobV1dV2dnbk5ORISEhoaGgoKCc3NzdzNxRWVlbUYxL6ahL+cRL5+fn09PT///9OJxLIXRF/f38pGhSYmJilTBG2UhIqIBpmZmacnJyYmJjZ2dmhoaCFhYVWVlaDPROJiYmZmZloaGiioqKYmJjYLGREAAAAQHRSTlMXnRoWol5e4aFZKdH////g//9M//8A/v7//v79/f/+/////////////7ID//8C/7H///931E/T0NBL/yiHj1Vq2Q7qAAAACSlJREFUeNqtmol6o7gShXH29DIz917QyiLJxObajrN00ulOb+//VlMlCRAYvCX1dcc2iJ/DUakQS5T4OE2SxeLievL/Y2IymVw8f0DEbc2L3MdikSyuJx+/pml+XKTpx4+Ta0DfdsDw63oCK0cDttwH/3UCvEWo+MPEAQjnnO4TPAwCIezu868XXnRkbbgGD1IhaKbKsix8mNEomih9KIiMC0RfnViyle64XBUsfkOYQlEBlt1ZNyL48wG4gmSGxewtEce6yAgYcmXBkA4TKzd+G9aimVEE7LgAcrQArkAue4+INZLF92QRJR+AS96Ja8nQhS8noBiNyBp718vp6/TgeJ0u1zW6oGmefkki7DluHDdePszm8xmE+wsf8/r/rpjdLz0Zzfg7idDhzC+azuYPsP/P0yPiYT6bOnUGJJNzBJPCJeJyPluuj8ng9XT6uF7OHDlmGbh8FX0UKddu9exmGbNSaVYoExtVanUZF1kR60uljTKwkVH/QIPP8SOMpQJHWwnWLlfo2moJZOtGXIAXd5EQqcQBx+L7+RSsJlWpRfVXLCuqqjTmldA6T42sMmiiKqnTisRlRaAhhDDx8mbm4nE6/+S8ADCNUpEqK5jNZtiFPC/KvMqMyE1WUSbyXJmKG16V0IRWhanynLk1VMqSsQfPna/WN6tHm3Ec8qEFL2cPCCa5olWeZRVnslImz1E56MyhI+BQTFHllQL9OhWqhOKynDWxfJ2Bl2Ay7YDhQKzilAoQI/ICDtaUlcgFyRFjAJzmOqtIzklellh/xT8d8HTegAmCSw++d1bAeElTEAxuahDLAaCKnGL9yokGT6AaCC0rQbnUe4DX85UFVznFTRVgUk2rUlV5WoCpptAlWlsZCmCwm0LJhqG6asH3aEXcB8c3s7XNirw0eUU0dD0H0QZ+CNAJ5TCTYHaea7AZkwK2pKDvte68T+vZas02FcefwYuYSWhthIBll2nJBGGxzCk0FbBMpqVOacxIqqDnfaKyT7M5Dv4Hl6/xpuL4Yf4Ku3u0BQn/r+2/Xt17rBesfQmG3lmtblbT+HX+4Df1YFGD2Q2UiqPOSmwdf36ARPa/LFi04Jjdz+c347HyH6vm+8oGftzM5/dNndkAwyi5X90cF/c202qw6IHfdJZmW8A70PXZuN/MLw7Bog/ezg3Qm9x2d9IqJgeA2RDY5Vh4EIeCtx1KJ7pgbbQ2/U00LNN+ZSeYWwnRetDgpUCPa3CWi1QUXW4B4zLPYBOei3ZOC2NZQKk1UM9hVAet9TA4hbko6RwUI9AizexYEt2wYFwbgJUZBZOwHXoFuxoF6z643AIWoRklEmow2a04BJMemAjemKFBbgO2X12EYLKvYthMtX1rF7RgruzEnQRWkH08dpxmXqS8ROHBRNj5B8wa9gGTiPTARNB6ezIGJg4Mp3NYuDfYmyGbnxtg30a7hQG42AHGuZyqf22Cbedl28FEDICxsSbjYHuZN6Q4C8B9xZxamLJGwIxkAGzPolgrNsCy7IELnwUIVtQirV5eDIHbAtUH06wLJgGYFAVpPFDsIDDjdBs4pjUYpjk7wKQDNs2ozQbBhjsuXvEcBFYpKYfB3H1XDowT7Roc7wHWoik0A2Be4PQNuXZadoBihgnqR+0IOC6cEaFiuR3MtK8AghdwAswIgvkGGFeU8QFgXbYFQMiCjYI19WNhTzBeqEnX55nRG4pJA46NiWswd2Cy02Psc+4HMYJ5DS7hflANblK+BcPXbGtWYJ/7obcTHHfBO/K4cD0+COY98N+wbKtiHoB1M6R3g2mgmO8CM3kImAdgnikfbAgcZ9lRYBKE9VLLHliVxykOogbDxkOnpv3AZG9w2YL5YeANK3pgcxyYtLdT9SHgYgiMMlUNlrpzrfAu4Gwoj/cF8wPB/9sA6/3BdboNgR/fAFZZltlpyDCYj4AV3wVuR+sAmB0CpmNgPtR5PXAxDDZbwWQPcOsggml9+OZQxWwXmOwJ5geC6TuBmyvhdwbbqYI/Lb4R3O08Ru1TnxDsO0/D4oMV0wDMx8D0bWA7vuQImPJyDAzrtoL/Y4ujCjuvhlmwZEeCJaFNRegqthuPSVa7wK6au1MLtg4Vawvm5gAwHqK/U4Ad5J3AFTySbac4yVQfDmZwKYRk05Szl+gKVprmemqMvAPMie0gVVcsyn9Gv9oFcTlK3gLG27ok7HiNZj9H59+oT2u/PaUD5X4Q/JdTDIPZ6fEHrmA3d1GUnMGgzsK0ok3B20dxBpdC7vFsEbcj+A882vwum3IBjR2Z9mvvKJhy4ecxRVMzUDA+2vyFIN3VTHtz+yGwdmDa8cEOFHpxCk8gk5NLtJU1Fym+KUx8dijOmjlXyy1xIvZz4R54/xfNaDowLurWRDXoQm6CTfv0u1mDXH73o34ufY7k4DJe+g3g9kW9hVZ9cFk/c+e0uaNmuU+n+MQ7sk/+v1hyeytPNaJp2aJVC4Yno83kUxbBdROlL7/rJ+kYX1BfMDCKrEUXm7fZC9nOadvdWX+fnt1bBR6c/JJhFwCklA1a9rLaSJ+6EFm7W4Vc/rv7fkWSnCE5LJpaNWieBSVPZ7zByvZtAZzUUv7yO1r0wNZnGBg6RNMNtFF4AnILZcmCroS9ATdJ+opdboAdYaU3WZupmHtaBWrbZHRyKb07xXcq+orh+5nNMWmG0XAzNnirI8DihT82+PkjhCUdsnSEIGFZIXn7FkgtPzTdZR5/urhNFiPgJPl+5v3oonuvmXT60rnAr34kIbcLhsQ+sX3Ym2CwMsTKToo4F16eA3uHFC8a0d3sxRG9mQq1ufznaVfuJhjj5Ps35yg1cS/3uh4pe03Jad+FETA0OTm/9GMuLDs6o6UOi5Az9+75pOfCmGJr9RmoloAOB0z4nKouQjDU2reZdoGdIVg9JFQFNTDpMlTg8ONPf5IBF7aCoxodFuXg/q6EdU9/RtRuVYyvk53gUER05xkl3LmkiMVUOB3dfBxsV52fOdVNWmOGoVqK55/b2+QYsOtGh+augrCSC2qxz8mO2A62Dn6vc89ghlnsRRS8MncU2OXe+Tdpcw8yDM2FapPcvlGxHzHRF6vaqrWpsEjeAeyLkx3nT8+nY4l7DNir/nb158ceJrj4F97N09IV+1fzAAAAAElFTkSuQmCC" alt="МФЛ">
+                <span class="footer-brand-rule" aria-hidden="true"></span>
+                <img class="footer-winline" src="data:image/png;base64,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" alt="Winline">
+                <p>Медиафутбольная лига.<br>Главная · сезон 2026.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://mfl.life/news/">Новости</a>
+                <a href="https://mfl.life/champs/19/">Кубок лиги</a>
+                <a href="https://mfl.life/tickets/">Билеты</a>
+                <a href="https://medialeague.shop" target="_blank" rel="noopener">Магазин</a>
+            </div>
+
+            <div class="footer-socials">
+                <a href="https://t.me/WinlineML" target="_blank" rel="noopener" aria-label="Telegram"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAzMSAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzM2Nl8xMTg0NykiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTMxIDE1LjVDMzEgMjQuMDYwNCAyNC4wNjA0IDMxIDE1LjUgMzFDNi45Mzk1OSAzMSAwIDI0LjA2MDQgMCAxNS41QzAgNi45Mzk1OSA2LjkzOTU5IDAgMTUuNSAwQzI0LjA2MDQgMCAzMSA2LjkzOTU5IDMxIDE1LjVaTTE2LjA1NTMgMTEuNDQyOEMxNC41NDc3IDEyLjA2OTkgMTEuNTM0NiAxMy4zNjc4IDcuMDE2MDcgMTUuMzM2NEM2LjI4MjMyIDE1LjYyODIgNS44OTc5NiAxNS45MTM3IDUuODYyOTYgMTYuMTkyOEM1LjgwMzgzIDE2LjY2NDUgNi4zOTQ1NSAxNi44NTAyIDcuMTk4OTUgMTcuMTAzMkM3LjMwODM2IDE3LjEzNzYgNy40MjE3MyAxNy4xNzMyIDcuNTM3OTYgMTcuMjExQzguMzI5MzYgMTcuNDY4MyA5LjM5Mzk0IDE3Ljc2OTIgOS45NDczNyAxNy43ODEyQzEwLjQ0OTQgMTcuNzkyIDExLjAwOTcgMTcuNTg1MSAxMS42MjgzIDE3LjE2MDNDMTUuODUwMSAxNC4zMTA0IDE4LjAyOTQgMTIuODcgMTguMTY2MyAxMi44Mzg5QzE4LjI2MjggMTIuODE3IDE4LjM5NjYgMTIuNzg5NSAxOC40ODcyIDEyLjg3QzE4LjU3NzggMTIuOTUwNiAxOC41Njg5IDEzLjEwMzEgMTguNTU5MyAxMy4xNDQxQzE4LjUwMDggMTMuMzkzNSAxNi4xODIxIDE1LjU0OTIgMTQuOTgyMSAxNi42NjQ4QzE0LjYwOCAxNy4wMTI2IDE0LjM0MjYgMTcuMjU5MyAxNC4yODg0IDE3LjMxNTdDMTQuMTY2OSAxNy40NDE5IDE0LjA0MyAxNy41NjEzIDEzLjkyNCAxNy42NzZDMTMuMTg4OCAxOC4zODQ4IDEyLjYzNzQgMTguOTE2MyAxMy45NTQ1IDE5Ljc4NDNDMTQuNTg3NSAyMC4yMDE0IDE1LjA5NCAyMC41NDYzIDE1LjU5OTMgMjAuODkwNEMxNi4xNTExIDIxLjI2NjIgMTYuNzAxNSAyMS42NDEgMTcuNDEzNiAyMi4xMDc4QzE3LjU5NTEgMjIuMjI2NyAxNy43NjgzIDIyLjM1MDMgMTcuOTM3MSAyMi40NzA2QzE4LjU3OTMgMjIuOTI4NCAxOS4xNTYzIDIzLjMzOTcgMTkuODY5IDIzLjI3NDFDMjAuMjgzMiAyMy4yMzYgMjAuNzExMSAyMi44NDY2IDIwLjkyODMgMjEuNjg1QzIxLjQ0MTggMTguOTQgMjIuNDUxMSAxMi45OTIyIDIyLjY4NDQgMTAuNTQxM0MyMi43MDQ4IDEwLjMyNjYgMjIuNjc5MSAxMC4wNTE4IDIyLjY1ODUgOS45MzExM0MyMi42Mzc4IDkuODEwNDkgMjIuNTk0NyA5LjYzODYxIDIyLjQzNzkgOS41MTEzN0MyMi4yNTIyIDkuMzYwNjggMjEuOTY1NSA5LjMyODkxIDIxLjgzNzMgOS4zMzExNkMyMS4yNTQzIDkuMzQxNDMgMjAuMzU5OCA5LjY1MjQ0IDE2LjA1NTMgMTEuNDQyOFoiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMzY2XzExODQ3Ij4KPHJlY3Qgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" alt=""></a>
+                <a href="https://vk.com/media.league" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAzMSAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzM2Nl8xMTg0NikiPgo8bWFzayBpZD0ibWFzazBfMzY2XzExODQ2IiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIj4KPHBhdGggZD0iTTMwLjg0NjQgMEgwLjE1MzMyVjMxSDMwLjg0NjRWMFoiIGZpbGw9IndoaXRlIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMF8zNjZfMTE4NDYpIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yLjMxMDg3IDIuMTc5MTNDMC4xNTMzMiA0LjM1ODI2IDAuMTUzMzIgNy44NjU1MSAwLjE1MzMyIDE0Ljg4VjE2LjEyQzAuMTUzMzIgMjMuMTM0NSAwLjE1MzMyIDI2LjY0MTcgMi4zMTA4NyAyOC44MjA5QzQuNDY4NDMgMzEgNy45NDA5NSAzMSAxNC44ODYgMzFIMTYuMTEzN0MyMy4wNTg4IDMxIDI2LjUzMTMgMzEgMjguNjg4OSAyOC44MjA5QzMwLjg0NjQgMjYuNjQxNyAzMC44NDY0IDIzLjEzNDUgMzAuODQ2NCAxNi4xMlYxNC44OEMzMC44NDY0IDcuODY1NTEgMzAuODQ2NCA0LjM1ODI2IDI4LjY4ODkgMi4xNzkxM0MyNi41MzEzIDAgMjMuMDU4OCAwIDE2LjExMzcgMEgxNC44ODZDNy45NDA5NSAwIDQuNDY4NDMgMCAyLjMxMDg3IDIuMTc5MTNaTTUuMzMyODQgOS40MjkyNEM1LjQ5OTA3IDE3LjQ4OTIgOS40ODkxNCAyMi4zMzMgMTYuNDg0NiAyMi4zMzNIMTYuODgxMVYxNy43MjE3QzE5LjQ1MTcgMTcuOTggMjEuMzk1NCAxOS44Nzg4IDIyLjE3NTUgMjIuMzMzSDI1LjgwNzdDMjQuODEwMSAxOC42NjQ2IDIyLjE4ODMgMTYuNjM2NyAyMC41NTE0IDE1Ljg2MTdDMjIuMTg4MyAxNC45MDU5IDI0LjQ5MDMgMTIuNTgwOSAyNS4wNDAyIDkuNDI5MjRIMjEuNzQwNkMyMS4wMjQ1IDExLjk4NjcgMTguOTAxOCAxNC4zMTE3IDE2Ljg4MTEgMTQuNTMxM1Y5LjQyOTI0SDEzLjU4MTVWMTguMzY3NUMxMS41MzUzIDE3Ljg1MDkgOC45NTIwNCAxNS4zNDUxIDguODM2OTQgOS40MjkyNEg1LjMzMjg0WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzM2Nl8xMTg0NiI+CjxyZWN0IHdpZHRoPSIzMSIgaGVpZ2h0PSIzMSIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt=""></a>
+                <a href="https://www.youtube.com/@winline.media.league" target="_blank" rel="noopener" aria-label="YouTube"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCA0NiAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE4LjM5NDUgMjIuMTQyOUwyOS44ODY2IDE1LjVMMTguMzk0NSA4Ljg1NzE0VjIyLjE0MjlaTTQzLjk5MTYgNC44MDVDNDQuMjc5NSA1Ljg0NTcxIDQ0LjQ3ODggNy4yNDA3MSA0NC42MTE2IDkuMDEyMTRDNDQuNzY2NiAxMC43ODM2IDQ0LjgzMyAxMi4zMTE0IDQ0LjgzMyAxMy42NEw0NC45NjU5IDE1LjVDNDQuOTY1OSAyMC4zNDkzIDQ0LjYxMTYgMjMuOTE0MyA0My45OTE2IDI2LjE5NUM0My40MzggMjguMTg3OSA0Mi4xNTM4IDI5LjQ3MjEgNDAuMTYwOSAzMC4wMjU3QzM5LjEyMDIgMzAuMzEzNiAzNy4yMTU5IDMwLjUxMjkgMzQuMjkzIDMwLjY0NTdDMzEuNDE0NSAzMC44MDA3IDI4Ljc3OTUgMzAuODY3MSAyNi4zNDM4IDMwLjg2NzFMMjIuODIzIDMxQzEzLjU0NTIgMzEgNy43NjU4OSAzMC42NDU3IDUuNDg1MTggMzAuMDI1N0MzLjQ5MjMyIDI5LjQ3MjEgMi4yMDgwMyAyOC4xODc5IDEuNjU0NDYgMjYuMTk1QzEuMzY2NiAyNS4xNTQzIDEuMTY3MzIgMjMuNzU5MyAxLjAzNDQ2IDIxLjk4NzlDMC44Nzk0NjIgMjAuMjE2NCAwLjgxMzAzMyAxOC42ODg2IDAuODEzMDMzIDE3LjM2TDAuNjgwMTc2IDE1LjVDMC42ODAxNzYgMTAuNjUwNyAxLjAzNDQ2IDcuMDg1NzEgMS42NTQ0NiA0LjgwNUMyLjIwODAzIDIuODEyMTQgMy40OTIzMiAxLjUyNzg2IDUuNDg1MTggMC45NzQyODZDNi41MjU4OSAwLjY4NjQyOSA4LjQzMDE4IDAuNDg3MTQzIDExLjM1MyAwLjM1NDI4NUMxNC4yMzE2IDAuMTk5Mjg1IDE2Ljg2NjYgMC4xMzI4NTcgMTkuMzAyMyAwLjEzMjg1N0wyMi44MjMgMEMzMi4xMDA5IDAgMzcuODgwMiAwLjM1NDI4NiA0MC4xNjA5IDAuOTc0Mjg2QzQyLjE1MzggMS41Mjc4NiA0My40MzggMi44MTIxNCA0My45OTE2IDQuODA1WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" alt=""></a>
+                <a href="https://www.twitch.tv/winline_media_league" target="_blank" rel="noopener" aria-label="Twitch"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAzMSAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMy44MDk0IDAuMTAzOTk5QzIuMjU1MjcgMS40MzkyMyAtMy44MTk2MiAxNC40ODY2IDIuNjIwODcgMjQuMTM0NEM5LjUyMTMxIDM0LjQ3MTIgMjUuMzAwMyAzMi44MjQ2IDI5Ljg5MjMgMjEuMjg4NEMzNC4yMDE3IDEwLjQ2MiAyNS4zMjc1IC0xLjIyNzEyIDEzLjgwOTQgMC4xMDM5OTlaTTIyLjg4MTQgMTIuNDg2MlYxNy4xOTA4TDIwLjg3MDggMTkuMjAzMkwxOC44NjAyIDIxLjIxNTZIMTcuMzQ3MkgxNS44MzQyTDE0LjgwNzQgMjIuMjQ0NEwxMy43ODA1IDIzLjI3MzFIMTIuNzk3MUgxMS44MTM2VjIyLjI0NDRWMjEuMjE1Nkg5Ljk2ODk4SDguMTI0MzVMOC4xMjIzNSAxNS44NDVMOC4xMjAzNiAxMC40NzQ1TDguNjIwMSA5LjEyODAzTDkuMTE5ODUgNy43ODE2SDE2LjAwMDZIMjIuODgxNFYxMi40ODYyWk0xMC40MjI2IDE0LjAxNDVWMTguOTE2MUgxMS45MzQ2SDEzLjQ0NjZWMTkuOTE0NkMxMy40NDY2IDIwLjQ2MzcgMTMuNDY3MyAyMC45MTMxIDEzLjQ5MjYgMjAuOTEzMUMxMy41MTc5IDIwLjkxMzEgMTMuOTg3MSAyMC40NjM3IDE0LjUzNTIgMTkuOTE0NkwxNS41MzE3IDE4LjkxNjFIMTcuMzc3NkgxOS4yMjM1TDIwLjQxNzQgMTcuNzIwNEwyMS42MTEzIDE2LjUyNDdWMTIuODE4OFY5LjExMjlIMTYuMDE3SDEwLjQyMjZWMTQuMDE0NVpNMTUuNTAyOSAxMy44MzNWMTUuODI5OUgxNC44Mzc2SDE0LjE3MjNWMTMuODMzVjExLjgzNkgxNC44Mzc2SDE1LjUwMjlWMTMuODMzWk0xOS4xOTIxIDEzLjgzM1YxNS44Mjk5SDE4LjUyNjlIMTcuODYxNlYxMy44MzNWMTEuODM2SDE4LjUyNjlIMTkuMTkyMVYxMy44MzNaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt=""></a>
+            </div>
         </div>
 
-        <div class="footer-links">
-          <a href="#games">Игры</a>
-          <a href="#predictions">Предсказания</a>
-          <a href="#profile">Профиль</a>
-          <a href="https://mfl.life/pages/agreement/" target="_blank" rel="noopener">Соглашение</a>
+        <div class="footer-bottom">
+            <p>© 2026 футбольная медиа лига «MFL»</p>
+            <div>
+                <a href="https://mfl.life/pages/agreement/" target="_blank" rel="noopener">Пользовательское соглашение</a>
+                <a href="https://mfl.life/pages/confidential/" target="_blank" rel="noopener">Политика конфиденциальности</a>
+            </div>
+            <a class="footer-made" href="https://sportit-tech.ru" target="_blank" rel="noopener" aria-label="Разработано Sport IT">
+                <img src="data:image/png;base64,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" alt="Разработано Sport IT">
+            </a>
         </div>
-
-        <div class="footer-socials">
-          <a href="https://t.me/WinlineML" target="_blank" rel="noopener" aria-label="Telegram"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAzMSAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzM2Nl8xMTg0NykiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTMxIDE1LjVDMzEgMjQuMDYwNCAyNC4wNjA0IDMxIDE1LjUgMzFDNi45Mzk1OSAzMSAwIDI0LjA2MDQgMCAxNS41QzAgNi45Mzk1OSA2LjkzOTU5IDAgMTUuNSAwQzI0LjA2MDQgMCAzMSA2LjkzOTU5IDMxIDE1LjVaTTE2LjA1NTMgMTEuNDQyOEMxNC41NDc3IDEyLjA2OTkgMTEuNTM0NiAxMy4zNjc4IDcuMDE2MDcgMTUuMzM2NEM2LjI4MjMyIDE1LjYyODIgNS44OTc5NiAxNS45MTM3IDUuODYyOTYgMTYuMTkyOEM1LjgwMzgzIDE2LjY2NDUgNi4zOTQ1NSAxNi44NTAyIDcuMTk4OTUgMTcuMTAzMkM3LjMwODM2IDE3LjEzNzYgNy40MjE3MyAxNy4xNzMyIDcuNTM3OTYgMTcuMjExQzguMzI5MzYgMTcuNDY4MyA5LjM5Mzk0IDE3Ljc2OTIgOS45NDczNyAxNy43ODEyQzEwLjQ0OTQgMTcuNzkyIDExLjAwOTcgMTcuNTg1MSAxMS42MjgzIDE3LjE2MDNDMTUuODUwMSAxNC4zMTA0IDE4LjAyOTQgMTIuODcgMTguMTY2MyAxMi44Mzg5QzE4LjI2MjggMTIuODE3IDE4LjM5NjYgMTIuNzg5NSAxOC40ODcyIDEyLjg3QzE4LjU3NzggMTIuOTUwNiAxOC41Njg5IDEzLjEwMzEgMTguNTU5MyAxMy4xNDQxQzE4LjUwMDggMTMuMzkzNSAxNi4xODIxIDE1LjU0OTIgMTQuOTgyMSAxNi42NjQ4QzE0LjYwOCAxNy4wMTI2IDE0LjM0MjYgMTcuMjU5MyAxNC4yODg0IDE3LjMxNTdDMTQuMTY2OSAxNy40NDE5IDE0LjA0MyAxNy41NjEzIDEzLjkyNCAxNy42NzZDMTMuMTg4OCAxOC4zODQ4IDEyLjYzNzQgMTguOTE2MyAxMy45NTQ1IDE5Ljc4NDNDMTQuNTg3NSAyMC4yMDE0IDE1LjA5NCAyMC41NDYzIDE1LjU5OTMgMjAuODkwNEMxNi4xNTExIDIxLjI2NjIgMTYuNzAxNSAyMS42NDEgMTcuNDEzNiAyMi4xMDc4QzE3LjU5NTEgMjIuMjI2NyAxNy43NjgzIDIyLjM1MDMgMTcuOTM3MSAyMi40NzA2QzE4LjU3OTMgMjIuOTI4NCAxOS4xNTYzIDIzLjMzOTcgMTkuODY5IDIzLjI3NDFDMjAuMjgzMiAyMy4yMzYgMjAuNzExMSAyMi44NDY2IDIwLjkyODMgMjEuNjg1QzIxLjQ0MTggMTguOTQgMjIuNDUxMSAxMi45OTIyIDIyLjY4NDQgMTAuNTQxM0MyMi43MDQ4IDEwLjMyNjYgMjIuNjc5MSAxMC4wNTE4IDIyLjY1ODUgOS45MzExM0MyMi42Mzc4IDkuODEwNDkgMjIuNTk0NyA5LjYzODYxIDIyLjQzNzkgOS41MTEzN0MyMi4yNTIyIDkuMzYwNjggMjEuOTY1NSA5LjMyODkxIDIxLjgzNzMgOS4zMzExNkMyMS4yNTQzIDkuMzQxNDMgMjAuMzU5OCA5LjY1MjQ0IDE2LjA1NTMgMTEuNDQyOFoiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMzY2XzExODQ3Ij4KPHJlY3Qgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=" alt=""></a>
-          <a href="https://vk.com/media.league" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAzMSAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzM2Nl8xMTg0NikiPgo8bWFzayBpZD0ibWFzazBfMzY2XzExODQ2IiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIj4KPHBhdGggZD0iTTMwLjg0NjQgMEgwLjE1MzMyVjMxSDMwLjg0NjRWMFoiIGZpbGw9IndoaXRlIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMF8zNjZfMTE4NDYpIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yLjMxMDg3IDIuMTc5MTNDMC4xNTMzMiA0LjM1ODI2IDAuMTUzMzIgNy44NjU1MSAwLjE1MzMyIDE0Ljg4VjE2LjEyQzAuMTUzMzIgMjMuMTM0NSAwLjE1MzMyIDI2LjY0MTcgMi4zMTA4NyAyOC44MjA5QzQuNDY4NDMgMzEgNy45NDA5NSAzMSAxNC44ODYgMzFIMTYuMTEzN0MyMy4wNTg4IDMxIDI2LjUzMTMgMzEgMjguNjg4OSAyOC44MjA5QzMwLjg0NjQgMjYuNjQxNyAzMC44NDY0IDIzLjEzNDUgMzAuODQ2NCAxNi4xMlYxNC44OEMzMC44NDY0IDcuODY1NTEgMzAuODQ2NCA0LjM1ODI2IDI4LjY4ODkgMi4xNzkxM0MyNi41MzEzIDAgMjMuMDU4OCAwIDE2LjExMzcgMEgxNC44ODZDNy45NDA5NSAwIDQuNDY4NDMgMCAyLjMxMDg3IDIuMTc5MTNaTTUuMzMyODQgOS40MjkyNEM1LjQ5OTA3IDE3LjQ4OTIgOS40ODkxNCAyMi4zMzMgMTYuNDg0NiAyMi4zMzNIMTYuODgxMVYxNy43MjE3QzE5LjQ1MTcgMTcuOTggMjEuMzk1NCAxOS44Nzg4IDIyLjE3NTUgMjIuMzMzSDI1LjgwNzdDMjQuODEwMSAxOC42NjQ2IDIyLjE4ODMgMTYuNjM2NyAyMC41NTE0IDE1Ljg2MTdDMjIuMTg4MyAxNC45MDU5IDI0LjQ5MDMgMTIuNTgwOSAyNS4wNDAyIDkuNDI5MjRIMjEuNzQwNkMyMS4wMjQ1IDExLjk4NjcgMTguOTAxOCAxNC4zMTE3IDE2Ljg4MTEgMTQuNTMxM1Y5LjQyOTI0SDEzLjU4MTVWMTguMzY3NUMxMS41MzUzIDE3Ljg1MDkgOC45NTIwNCAxNS4zNDUxIDguODM2OTQgOS40MjkyNEg1LjMzMjg0WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzM2Nl8xMTg0NiI+CjxyZWN0IHdpZHRoPSIzMSIgaGVpZ2h0PSIzMSIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt=""></a>
-          <a href="https://www.youtube.com/@winline.media.league" target="_blank" rel="noopener" aria-label="YouTube"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCA0NiAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE4LjM5NDUgMjIuMTQyOUwyOS44ODY2IDE1LjVMMTguMzk0NSA4Ljg1NzE0VjIyLjE0MjlaTTQzLjk5MTYgNC44MDVDNDQuMjc5NSA1Ljg0NTcxIDQ0LjQ3ODggNy4yNDA3MSA0NC42MTE2IDkuMDEyMTRDNDQuNzY2NiAxMC43ODM2IDQ0LjgzMyAxMi4zMTE0IDQ0LjgzMyAxMy42NEw0NC45NjU5IDE1LjVDNDQuOTY1OSAyMC4zNDkzIDQ0LjYxMTYgMjMuOTE0MyA0My45OTE2IDI2LjE5NUM0My40MzggMjguMTg3OSA0Mi4xNTM4IDI5LjQ3MjEgNDAuMTYwOSAzMC4wMjU3QzM5LjEyMDIgMzAuMzEzNiAzNy4yMTU5IDMwLjUxMjkgMzQuMjkzIDMwLjY0NTdDMzEuNDE0NSAzMC44MDA3IDI4Ljc3OTUgMzAuODY3MSAyNi4zNDM4IDMwLjg2NzFMMjIuODIzIDMxQzEzLjU0NTIgMzEgNy43NjU4OSAzMC42NDU3IDUuNDg1MTggMzAuMDI1N0MzLjQ5MjMyIDI5LjQ3MjEgMi4yMDgwMyAyOC4xODc5IDEuNjU0NDYgMjYuMTk1QzEuMzY2NiAyNS4xNTQzIDEuMTY3MzIgMjMuNzU5MyAxLjAzNDQ2IDIxLjk4NzlDMC44Nzk0NjIgMjAuMjE2NCAwLjgxMzAzMyAxOC42ODg2IDAuODEzMDMzIDE3LjM2TDAuNjgwMTc2IDE1LjVDMC42ODAxNzYgMTAuNjUwNyAxLjAzNDQ2IDcuMDg1NzEgMS42NTQ0NiA0LjgwNUMyLjIwODAzIDIuODEyMTQgMy40OTIzMiAxLjUyNzg2IDUuNDg1MTggMC45NzQyODZDNi41MjU4OSAwLjY4NjQyOSA4LjQzMDE4IDAuNDg3MTQzIDExLjM1MyAwLjM1NDI4NUMxNC4yMzE2IDAuMTk5Mjg1IDE2Ljg2NjYgMC4xMzI4NTcgMTkuMzAyMyAwLjEzMjg1N0wyMi44MjMgMEMzMi4xMDA5IDAgMzcuODgwMiAwLjM1NDI4NiA0MC4xNjA5IDAuOTc0Mjg2QzQyLjE1MzggMS41Mjc4NiA0My40MzggMi44MTIxNCA0My45OTE2IDQuODA1WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" alt=""></a>
-          <a href="https://www.twitch.tv/winline_media_league" target="_blank" rel="noopener" aria-label="Twitch"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAzMSAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMy44MDk0IDAuMTAzOTk5QzIuMjU1MjcgMS40MzkyMyAtMy44MTk2MiAxNC40ODY2IDIuNjIwODcgMjQuMTM0NEM5LjUyMTMxIDM0LjQ3MTIgMjUuMzAwMyAzMi44MjQ2IDI5Ljg5MjMgMjEuMjg4NEMzNC4yMDE3IDEwLjQ2MiAyNS4zMjc1IC0xLjIyNzEyIDEzLjgwOTQgMC4xMDM5OTlaTTIyLjg4MTQgMTIuNDg2MlYxNy4xOTA4TDIwLjg3MDggMTkuMjAzMkwxOC44NjAyIDIxLjIxNTZIMTcuMzQ3MkgxNS44MzQyTDE0LjgwNzQgMjIuMjQ0NEwxMy43ODA1IDIzLjI3MzFIMTIuNzk3MUgxMS44MTM2VjIyLjI0NDRWMjEuMjE1Nkg5Ljk2ODk4SDguMTI0MzVMOC4xMjIzNSAxNS44NDVMOC4xMjAzNiAxMC40NzQ1TDguNjIwMSA5LjEyODAzTDkuMTE5ODUgNy43ODE2SDE2LjAwMDZIMjIuODgxNFYxMi40ODYyWk0xMC40MjI2IDE0LjAxNDVWMTguOTE2MUgxMS45MzQ2SDEzLjQ0NjZWMTkuOTE0NkMxMy40NDY2IDIwLjQ2MzcgMTMuNDY3MyAyMC45MTMxIDEzLjQ5MjYgMjAuOTEzMUMxMy41MTc5IDIwLjkxMzEgMTMuOTg3MSAyMC40NjM3IDE0LjUzNTIgMTkuOTE0NkwxNS41MzE3IDE4LjkxNjFIMTcuMzc3NkgxOS4yMjM1TDIwLjQxNzQgMTcuNzIwNEwyMS42MTEzIDE2LjUyNDdWMTIuODE4OFY5LjExMjlIMTYuMDE3SDEwLjQyMjZWMTQuMDE0NVpNMTUuNTAyOSAxMy44MzNWMTUuODI5OUgxNC44Mzc2SDE0LjE3MjNWMTMuODMzVjExLjgzNkgxNC44Mzc2SDE1LjUwMjlWMTMuODMzWk0xOS4xOTIxIDEzLjgzM1YxNS44Mjk5SDE4LjUyNjlIMTcuODYxNlYxMy44MzNWMTEuODM2SDE4LjUyNjlIMTkuMTkyMVYxMy44MzNaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt=""></a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 Футбольная медиа лига «MFL»</p>
-        <div>
-          <a href="https://mfl.life/pages/agreement/" target="_blank" rel="noopener">Пользовательское соглашение</a>
-          <a href="https://mfl.life/pages/confidential/" target="_blank" rel="noopener">Политика конфиденциальности</a>
-        </div>
-        <a class="footer-made" href="https://sportit-tech.ru" target="_blank" rel="noopener" aria-label="Разработано Sport IT">
-          <img src="data:image/png;base64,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" alt="Разработано Sport IT">
-        </a>
-      </div>
     </div>
-  </footer>
+</footer>
 
   <!-- Вход -->
   <div class="modal" id="authModal" aria-hidden="true">
@@ -3271,7 +4126,7 @@ button {
         <div class="auth-aside-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span> MFL ID</span>
           <h3 id="authTitle">Один вход.<br>Все игры.</h3>
-          <p>Профиль создаётся один раз и работает во всех режимах лиги.</p>
+          <p id="authAsideText">Профиль создаётся один раз и работает во всех режимах лиги.</p>
         </div>
         <div class="auth-games">
           <span>Фэнтези</span>
@@ -3286,7 +4141,7 @@ button {
           <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">Регистрация</button>
         </div>
 
-        <form id="authForm" novalidate>
+        <form id="authForm" class="auth-screen is-active" data-auth-screen="login" novalidate>
           <div class="field field--name" hidden>
             <label for="authName">Как тебя зовут</label>
             <input id="authName" name="name" type="text" autocomplete="name" placeholder="Имя и фамилия">
@@ -3300,6 +4155,10 @@ button {
             <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Минимум 6 символов" minlength="6" required>
           </div>
 
+          <div class="auth-helper">
+            <button class="auth-link" type="button" data-auth-forgot>Забыли пароль?</button>
+          </div>
+
           <label class="check">
             <input type="checkbox" required checked>
             <span>Принимаю <a href="https://mfl.life/pages/agreement/" target="_blank" rel="noopener">пользовательское соглашение</a> и обработку данных</span>
@@ -3308,6 +4167,69 @@ button {
           <button class="btn btn-primary btn-wide" id="authSubmit" type="submit">Войти <span aria-hidden="true">↗</span></button>
           <p class="form-note">Локальный прототип: профиль сохраняется только в этом браузере. Реальную авторизацию подключим на следующем этапе.</p>
         </form>
+
+        <p class="auth-switch" data-auth-switch>
+          <span data-auth-switch-text>Нет профиля?</span>
+          <button class="auth-link" type="button" data-auth-switch-action data-auth-to-register>Создать</button>
+        </p>
+
+        <section class="auth-screen" data-auth-screen="recovery" hidden>
+          <button class="auth-back" type="button" data-auth-back>← Назад ко входу</button>
+          <span class="auth-step">Восстановление · шаг 1 из 3</span>
+          <h4 class="auth-screen-title">Забыли пароль?</h4>
+          <p class="auth-screen-lead">Укажите e-mail, на который зарегистрирован MFL ID. Отправим короткий код для сброса пароля.</p>
+          <form id="recoveryForm" novalidate>
+            <div class="field">
+              <label for="recoveryEmail">E-mail</label>
+              <input id="recoveryEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+            <button class="btn btn-primary btn-wide" id="recoverySubmit" type="submit">Отправить код <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="form-note">Демо-режим: письмо не отправляется, код на следующем шаге можно ввести любой.</p>
+        </section>
+
+        <section class="auth-screen" data-auth-screen="code" hidden>
+          <button class="auth-back" type="button" data-auth-back>← Назад</button>
+          <span class="auth-step">Восстановление · шаг 2 из 3</span>
+          <h4 class="auth-screen-title">Код из письма</h4>
+          <p class="auth-screen-lead">Отправили код на <b data-auth-email>вашу почту</b>. Введите четыре цифры.</p>
+          <form id="codeForm" novalidate>
+            <div class="auth-code" aria-label="Код из письма">
+              <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Цифра 1" data-code-input>
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 2" data-code-input>
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 3" data-code-input>
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Цифра 4" data-code-input>
+            </div>
+            <button class="btn btn-primary btn-wide" id="codeSubmit" type="submit">Подтвердить код <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-resend">Не пришёл код? <button class="auth-link" type="button" data-auth-resend>Отправить ещё раз</button></p>
+        </section>
+
+        <section class="auth-screen" data-auth-screen="newpass" hidden>
+          <button class="auth-back" type="button" data-auth-back>← Назад</button>
+          <span class="auth-step">Восстановление · шаг 3 из 3</span>
+          <h4 class="auth-screen-title">Новый пароль</h4>
+          <p class="auth-screen-lead">Придумайте новый пароль для входа. Минимум 6 символов.</p>
+          <form id="newPassForm" novalidate>
+            <div class="field">
+              <label for="newPassword">Новый пароль</label>
+              <input id="newPassword" name="password" type="password" autocomplete="new-password" placeholder="Минимум 6 символов" minlength="6" required>
+            </div>
+            <div class="field">
+              <label for="newPasswordRepeat">Повторите пароль</label>
+              <input id="newPasswordRepeat" name="passwordRepeat" type="password" autocomplete="new-password" placeholder="Ещё раз" minlength="6" required>
+            </div>
+            <button class="btn btn-primary btn-wide" id="newPassSubmit" type="submit">Сохранить пароль <span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+
+        <section class="auth-screen auth-success" data-auth-screen="success" hidden>
+          <span class="auth-success-icon" aria-hidden="true">✓</span>
+          <span class="auth-step">MFL ID · готово</span>
+          <h4 class="auth-screen-title" data-auth-success-title>Профиль создан</h4>
+          <p class="auth-screen-lead" data-auth-success-text>Один профиль — все игры лиги.</p>
+          <button class="btn btn-primary btn-wide" type="button" data-auth-done>Войти в центр <span aria-hidden="true">↗</span></button>
+        </section>
       </div>
     </div>
   </div>
@@ -3364,6 +4286,177 @@ button {
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script>
+/* =====================================================================
+   МФЛ 1.2 — служебный переключатель версий
+   Десктоп / планшет / телефон открываются в iframe с реальной шириной
+   вьюпорта, поэтому срабатывают настоящие media queries сайта.
+   Временный инструмент: удалить вместе с device-preview.css и разметкой
+   .device-switch в index.html.
+   ===================================================================== */
+
+(function () {
+  'use strict';
+
+  var params = null;
+  try {
+    params = new URLSearchParams(window.location.search);
+  } catch (e) {}
+
+  // Внутри iframe-предпросмотра переключатель не нужен
+  if (params && params.get('preview') === '1') return;
+
+  var DEVICES = {
+    desktop: { label: 'Десктоп', width: 1440, height: 900, cls: 'is-desktop' },
+    tablet:  { label: 'Планшет', width: 834,  height: 1112, cls: 'is-tablet' },
+    phone:   { label: 'Телефон', width: 390,  height: 844,  cls: 'is-phone' }
+  };
+
+  var active = 'desktop';
+  var overlay = null;
+  var stage = null;
+  var viewport = null;
+  var frame = null;
+  var title = null;
+  var iframe = null;
+
+  function buildOverlay() {
+    overlay = document.createElement('div');
+    overlay.className = 'device-preview';
+    overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Предпросмотр версии сайта');
+    overlay.innerHTML =
+      '<div class="device-preview__bar">' +
+        '<div class="device-preview__copy">' +
+          '<span class="device-preview__kicker">Служебный режим</span>' +
+          '<strong class="device-preview__title" data-preview-title>Десктоп · 1440 × 900 px</strong>' +
+        '</div>' +
+        '<div class="device-preview__devices" role="group" aria-label="Версия сайта">' +
+          '<button type="button" class="device-preview__device is-active" data-device="desktop">Десктоп</button>' +
+          '<button type="button" class="device-preview__device" data-device="tablet">Планшет</button>' +
+          '<button type="button" class="device-preview__device" data-device="phone">Телефон</button>' +
+        '</div>' +
+        '<div class="device-preview__actions">' +
+          '<span class="device-preview__hint">Esc — закрыть</span>' +
+          '<button type="button" class="device-preview__close" data-device-close>Закрыть ✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="device-preview__stage" data-preview-stage>' +
+        '<div class="device-preview__viewport" data-preview-viewport>' +
+          '<div class="device-preview__frame is-desktop" data-preview-frame>' +
+            '<iframe title="Предпросмотр сайта" data-preview-iframe></iframe>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+
+    stage = overlay.querySelector('[data-preview-stage]');
+    viewport = overlay.querySelector('[data-preview-viewport]');
+    frame = overlay.querySelector('[data-preview-frame]');
+    title = overlay.querySelector('[data-preview-title]');
+    iframe = overlay.querySelector('[data-preview-iframe]');
+
+    var url = new URL(window.location.href);
+    url.search = '?preview=1';
+    url.hash = '';
+    iframe.src = url.href;
+
+    setDevice(active);
+  }
+
+  function setDevice(key) {
+    var device = DEVICES[key];
+    if (!device || !overlay) return;
+
+    active = key;
+
+    frame.className = 'device-preview__frame ' + device.cls;
+    frame.style.width = device.width + 'px';
+    frame.style.height = device.height + 'px';
+    title.textContent = device.label + ' · ' + device.width + ' × ' + device.height + ' px';
+
+    var buttons = document.querySelectorAll('[data-device]');
+    Array.prototype.forEach.call(buttons, function (button) {
+      var isActive = button.getAttribute('data-device') === key;
+      button.classList.toggle('is-active', isActive);
+      if (button.hasAttribute('aria-pressed')) {
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      }
+    });
+
+    requestAnimationFrame(scaleFrame);
+    setTimeout(scaleFrame, 120);
+  }
+
+  function scaleFrame() {
+    if (!overlay || overlay.hidden || !stage) return;
+
+    var device = DEVICES[active];
+    var rect = stage.getBoundingClientRect();
+    var padding = 52;
+    var scale = Math.min(
+      (rect.width - padding) / device.width,
+      (rect.height - padding) / device.height,
+      1
+    );
+    scale = Math.max(scale, 0.1);
+
+    viewport.style.width = Math.round(device.width * scale) + 'px';
+    viewport.style.height = Math.round(device.height * scale) + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+  }
+
+  function openPreview(key) {
+    if (!overlay) buildOverlay();
+    overlay.hidden = false;
+    document.body.classList.add('has-device-preview');
+    setDevice(key || active);
+
+    requestAnimationFrame(function () {
+      scaleFrame();
+      var closeButton = overlay.querySelector('[data-device-close]');
+      if (closeButton) closeButton.focus();
+    });
+  }
+
+  function closePreview() {
+    if (!overlay || overlay.hidden) return;
+    overlay.hidden = true;
+    document.body.classList.remove('has-device-preview');
+    var activeButton = document.querySelector('.device-switch__btn.is-active');
+    if (activeButton) activeButton.focus();
+  }
+
+  document.addEventListener('click', function (event) {
+    var deviceButton = event.target.closest('[data-device]');
+    if (deviceButton) {
+      event.preventDefault();
+      var key = deviceButton.getAttribute('data-device');
+      if (!DEVICES[key]) return;
+      if (overlay && !overlay.hidden) setDevice(key);
+      else openPreview(key);
+      return;
+    }
+
+    if (event.target.closest('[data-device-close]')) {
+      event.preventDefault();
+      closePreview();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closePreview();
+  });
+
+  window.addEventListener('resize', function () {
+    if (overlay && !overlay.hidden) scaleFrame();
+  });
+})();
+
+</script>
   <script>
 /* =====================================================================
    МФЛ 1.2 — иконка «Скелетоны и заглушки» в верхнем меню
@@ -3444,6 +4537,24 @@ button {
     authPassword: $("#authPassword"),
     authSubmit: $("#authSubmit"),
     authTabs: $$(".auth-tab"),
+    authTabsWrap: $(".auth-tabs"),
+    authAsideTitle: $("#authTitle"),
+    authAsideText: $("#authAsideText"),
+    authSwitch: $("[data-auth-switch]"),
+    authSwitchText: $("[data-auth-switch-text]"),
+    authSwitchAction: $("[data-auth-switch-action]"),
+    authHelper: $(".auth-helper"),
+    recoveryForm: $("#recoveryForm"),
+    recoveryEmail: $("#recoveryEmail"),
+    codeForm: $("#codeForm"),
+    codeInputs: $$("[data-code-input]"),
+    authCodeEmail: $("[data-auth-email]"),
+    newPassForm: $("#newPassForm"),
+    newPassword: $("#newPassword"),
+    newPasswordRepeat: $("#newPasswordRepeat"),
+    authSuccessTitle: $("[data-auth-success-title]"),
+    authSuccessText: $("[data-auth-success-text]"),
+    authDone: $("[data-auth-done]"),
     nameField: $(".field--name"),
     profileForm: $("#profileForm"),
     editName: $("#editName"),
@@ -3455,6 +4566,7 @@ button {
 
   let profile = loadProfile();
   let authMode = "login";
+  let authScreen = "login";
   let lastFocused = null;
   let toastTimer = null;
 
@@ -3640,13 +4752,61 @@ button {
     $$(".modal.is-open").forEach(closeModal);
   }
 
+  const AUTH_ASIDE = {
+    login: {
+      title: "Один вход.<br>Все игры.",
+      text: "Профиль создаётся один раз и работает во всех режимах лиги."
+    },
+    register: {
+      title: "Создай<br>MFL ID.",
+      text: "Один профиль для Фэнтези, Pick Battle, предсказаний и MFL.FAN."
+    },
+    recovery: {
+      title: "Вернём<br>доступ.",
+      text: "Подтвердим почту коротким кодом и поможем сменить пароль."
+    },
+    code: {
+      title: "Проверь<br>почту.",
+      text: "Код действует несколько минут. Введите четыре цифры из письма."
+    },
+    newpass: {
+      title: "Новый<br>пароль.",
+      text: "Придумайте пароль, который не использовали на других сайтах."
+    },
+    success: {
+      title: "Готово.",
+      text: "MFL ID активен. Один профиль — все игры лиги."
+    }
+  };
+
+  function showAuthScreen(screen) {
+    authScreen = screen;
+    const isEntry = screen === "login" || screen === "register";
+
+    $$("[data-auth-screen]").forEach((node) => {
+      const active = node.dataset.authScreen === screen || (node === els.authForm && isEntry);
+      node.hidden = !active;
+      node.classList.toggle("is-active", active);
+    });
+
+    els.authTabsWrap.hidden = !isEntry;
+    els.authSwitch.hidden = !isEntry;
+
+    const copy = AUTH_ASIDE[screen] || AUTH_ASIDE.login;
+    els.authAsideTitle.innerHTML = copy.title;
+    els.authAsideText.textContent = copy.text;
+  }
+
   function setAuthMode(mode) {
     authMode = mode;
+    showAuthScreen(mode);
+
     els.authTabs.forEach((tab) => {
       const isActive = tab.dataset.authTab === mode;
       tab.classList.toggle("is-active", isActive);
       tab.setAttribute("aria-selected", String(isActive));
     });
+
     const isRegister = mode === "register";
     els.nameField.hidden = !isRegister;
     els.authName.required = isRegister;
@@ -3655,12 +4815,39 @@ button {
     els.authSubmit.innerHTML = isRegister
       ? 'Создать профиль <span aria-hidden="true">↗</span>'
       : 'Войти <span aria-hidden="true">↗</span>';
+
+    els.authHelper.hidden = isRegister;
+    els.authSwitchText.textContent = isRegister ? "Уже есть профиль?" : "Нет профиля?";
+    els.authSwitchAction.textContent = isRegister ? "Войти" : "Создать профиль";
+
     window.setTimeout(() => {
       (isRegister ? els.authName : els.authEmail).focus();
     }, 30);
   }
 
+  function resetAuthFlow() {
+    els.authForm.reset();
+    els.recoveryForm.reset();
+    els.codeForm.reset();
+    els.newPassForm.reset();
+    els.codeInputs.forEach((input) => {
+      input.value = "";
+    });
+    els.authSubmit.disabled = false;
+    els.authSubmit.innerHTML = 'Войти <span aria-hidden="true">↗</span>';
+  }
+
+  function showAuthSuccess(title, text, label, action) {
+    els.authSuccessTitle.textContent = title;
+    els.authSuccessText.textContent = text;
+    els.authDone.innerHTML = `${label} <span aria-hidden="true">↗</span>`;
+    els.authDone.dataset.authAction = action;
+    showAuthScreen("success");
+    window.setTimeout(() => els.authDone.focus(), 40);
+  }
+
   function openAuth(mode = "login") {
+    resetAuthFlow();
     setAuthMode(mode);
     openModal(els.authModal);
   }
@@ -3770,6 +4957,93 @@ button {
     tab.addEventListener("click", () => setAuthMode(tab.dataset.authTab));
   });
 
+  els.authSwitchAction.addEventListener("click", () => {
+    setAuthMode(authMode === "login" ? "register" : "login");
+  });
+
+  $$("[data-auth-forgot]").forEach((button) => {
+    button.addEventListener("click", () => {
+      els.recoveryEmail.value = els.authEmail.value.trim();
+      showAuthScreen("recovery");
+      window.setTimeout(() => els.recoveryEmail.focus(), 40);
+    });
+  });
+
+  $$("[data-auth-back]").forEach((button) => {
+    button.addEventListener("click", () => setAuthMode("login"));
+  });
+
+  els.recoveryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!els.recoveryForm.reportValidity()) return;
+    els.authCodeEmail.textContent = els.recoveryEmail.value.trim();
+    els.codeInputs.forEach((input) => {
+      input.value = "";
+    });
+    showAuthScreen("code");
+    window.setTimeout(() => els.codeInputs[0].focus(), 40);
+  });
+
+  els.codeInputs.forEach((input, index) => {
+    input.addEventListener("input", () => {
+      input.value = input.value.replace(/\D/g, "").slice(-1);
+      if (input.value && index < els.codeInputs.length - 1) {
+        els.codeInputs[index + 1].focus();
+      }
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Backspace" && !input.value && index > 0) {
+        els.codeInputs[index - 1].focus();
+      }
+    });
+  });
+
+  els.codeForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const code = els.codeInputs.map((input) => input.value).join("");
+    if (code.length !== els.codeInputs.length) {
+      showToast("Введите четыре цифры из письма.");
+      const empty = els.codeInputs.find((input) => !input.value);
+      if (empty) empty.focus();
+      return;
+    }
+    showAuthScreen("newpass");
+    window.setTimeout(() => els.newPassword.focus(), 40);
+  });
+
+  $$("[data-auth-resend]").forEach((button) => {
+    button.addEventListener("click", () => {
+      showToast("Код отправлен повторно. Демо-режим: письмо не приходит.");
+    });
+  });
+
+  els.newPassForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!els.newPassForm.reportValidity()) return;
+    if (els.newPassword.value !== els.newPasswordRepeat.value) {
+      showToast("Пароли не совпадают. Проверьте второй пароль.");
+      els.newPasswordRepeat.focus();
+      return;
+    }
+    els.newPassForm.reset();
+    showAuthSuccess(
+      "Пароль обновлён",
+      "Новый пароль сохранён. Теперь можно войти в игровой центр.",
+      "Войти",
+      "login"
+    );
+  });
+
+  els.authDone.addEventListener("click", () => {
+    if (els.authDone.dataset.authAction === "login") {
+      setAuthMode("login");
+      window.setTimeout(() => els.authEmail.focus(), 40);
+      return;
+    }
+    closeModal(els.authModal);
+  });
+
   els.authForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!els.authForm.reportValidity()) return;
@@ -3807,9 +5081,12 @@ button {
       els.authSubmit.disabled = false;
       els.authSubmit.innerHTML = 'Войти <span aria-hidden="true">↗</span>';
       els.authForm.reset();
-      setAuthMode("login");
-      closeModal(els.authModal);
-      showToast(`Добро пожаловать, ${next.nick}. Один вход — все игры лиги.`);
+
+      const title = isRegister ? "Профиль создан" : "С возвращением";
+      const text = isRegister
+        ? `MFL ID готов. ${next.nick}, теперь один профиль работает во всех играх лиги.`
+        : `Добро пожаловать, ${next.nick}. Все игры лиги уже привязаны к вашему MFL ID.`;
+      showAuthSuccess(title, text, "Войти в центр", "close");
     }, 420);
   });
 

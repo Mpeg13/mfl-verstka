@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Скелетоны и заглушки — МФЛ 1.2</title>
+  <script>
+  try {
+    if (new URLSearchParams(window.location.search).get('preview') === '1') {
+      document.documentElement.classList.add('is-device-preview');
+    }
+  } catch (e) {}
+  </script>
   <link rel="icon" type="image/png" href="https://mfl.life/favicon.png">
   <style>
 @font-face {
@@ -1933,6 +1940,267 @@ body::before {
 }
 
 </style>
+  <style>
+/* =====================================================================
+   МФЛ 1.2 — служебный переключатель версий
+   Три иконки в центре шапки + полноэкранный предпросмотр в iframe.
+   Это временный инструмент для локальной проверки; на публичной
+   странице его можно скрыть или удалить вместе с device-preview.js.
+   ===================================================================== */
+
+.device-switch {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(10, 10, 13, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.device-switch__btn {
+  width: 34px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.device-switch__btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.device-switch__btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.device-switch__btn.is-active {
+  background: var(--color-orange, #ff6a13);
+  color: #0b0b0d;
+}
+
+.device-switch__btn:focus-visible {
+  outline: 2px solid var(--color-orange, #ff6a13);
+  outline-offset: 2px;
+}
+
+/* Внутри iframe-предпросмотра служебные элементы не нужны */
+.is-device-preview .device-switch,
+.is-device-preview #cookie-banner,
+.has-device-preview #cookie-banner {
+  display: none !important;
+}
+
+body.has-device-preview {
+  overflow: hidden;
+}
+
+/* ── Полноэкранный предпросмотр ───────────────────────────────────── */
+
+.device-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: rgba(4, 4, 4, 0.96);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.device-preview[hidden] {
+  display: none;
+}
+
+.device-preview__bar {
+  flex: 0 0 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 13, 0.82);
+}
+
+.device-preview__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.device-preview__kicker {
+  color: var(--color-orange, #ff6a13);
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.device-preview__title {
+  color: #ffffff;
+  font-family: "Jost", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.device-preview__devices {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.device-preview__device {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.device-preview__device:hover {
+  color: #ffffff;
+}
+
+.device-preview__device.is-active {
+  background: var(--color-orange, #ff6a13);
+  color: #0b0b0d;
+}
+
+.device-preview__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-preview__hint {
+  color: rgba(255, 255, 255, 0.34);
+  font-family: "Jost", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.device-preview__close {
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-family: "Jost", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.device-preview__close:hover {
+  border-color: var(--color-orange, #ff6a13);
+  background: var(--color-orange, #ff6a13);
+  color: #0b0b0d;
+}
+
+.device-preview__stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 26px;
+}
+
+.device-preview__viewport {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.device-preview__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #040404;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+  transform-origin: top left;
+}
+
+.device-preview__frame.is-tablet {
+  border-radius: 22px;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.68),
+    0 0 0 8px #17171c,
+    0 0 0 9px rgba(255, 255, 255, 0.14);
+}
+
+.device-preview__frame.is-phone {
+  border-radius: 30px;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, 0.68),
+    0 0 0 7px #17171c,
+    0 0 0 8px rgba(255, 255, 255, 0.14);
+}
+
+.device-preview__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #040404;
+}
+
+@media screen and (max-width: 920px) {
+  .device-switch {
+    display: none;
+  }
+
+  .device-preview__hint {
+    display: none;
+  }
+
+  .device-preview__bar {
+    padding: 0 14px;
+  }
+}
+
+</style>
 </head>
 <body>
 <header class="ph-header-site" id="phHeader">
@@ -1964,6 +2232,7 @@ body::before {
     <a href="https://mfl.life/tickets/"><span>Билеты</span></a>
     <a href="https://mfl.life/videos/"><span>Видео обзоров, голов</span></a>
     <a href="https://medialeague.shop" target="_blank" rel="noopener"><span>Магазин</span></a>
+    <a class="is-current" href="./" aria-current="page"><span>Скелетоны/заглушки</span></a>
     <a href="https://mfl.life/champs/history/"><span>История сезонов</span></a>
   </nav>
 </header>
