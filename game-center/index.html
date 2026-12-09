@@ -2843,6 +2843,204 @@ button {
   }
 }
 
+/* ---------- MFL Predict: cube card + market promo ---------- */
+
+.predict-cube-scene {
+  position: absolute;
+  top: 52px;
+  right: 18px;
+  z-index: 1;
+  width: 156px;
+  height: 156px;
+  perspective: 620px;
+  pointer-events: none;
+}
+.predict-cube {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 26px auto;
+  transform-style: preserve-3d;
+  animation: predict-cube-turn 18s linear infinite;
+}
+.game-card:hover .predict-cube { animation-play-state: paused; }
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 106, 19, .62);
+  background: rgba(255, 106, 19, .07);
+  color: var(--orange);
+  font-family: "PF Din", sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 24px rgba(255, 106, 19, .08);
+}
+.cube-front { transform: translateZ(52px); }
+.cube-back { transform: rotateY(180deg) translateZ(52px); }
+.cube-right { transform: rotateY(90deg) translateZ(52px); }
+.cube-left { transform: rotateY(-90deg) translateZ(52px); }
+.cube-top { transform: rotateX(90deg) translateZ(52px); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(52px); }
+@keyframes predict-cube-turn {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+
+.predict-board {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 380px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 106, 19, .1), transparent 46%),
+    rgba(9, 9, 12, .72);
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, .02);
+}
+.predict-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.pb-question {
+  font-family: "PF Din", sans-serif;
+  font-size: clamp(34px, 3.2vw, 48px);
+  font-weight: 900;
+  line-height: .88;
+  text-transform: uppercase;
+}
+.pb-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--muted-strong);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.pb-teams b {
+  color: var(--orange);
+  font-family: "PF Din", sans-serif;
+  font-size: 24px;
+  line-height: .8;
+  letter-spacing: .04em;
+}
+.pb-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 18px 0 12px;
+}
+.pb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 16px;
+  border-radius: 14px;
+}
+.pb-side span {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.pb-side b {
+  font-family: "PF Din", sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: .8;
+}
+.pb-side em {
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: .08em;
+  opacity: .65;
+}
+.pb-yes { background: var(--orange); color: #08080a; }
+.pb-no { background: #191920; border: 1px solid rgba(255, 255, 255, .13); color: var(--white); }
+.pb-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #26262e;
+  overflow: hidden;
+}
+.pb-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--orange), #ff914d);
+}
+.pb-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+.pb-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1280px) {
+  .predict-cube-scene { width: 132px; height: 132px; top: 48px; right: 12px; }
+  .predict-cube { width: 92px; height: 92px; margin: 20px auto; }
+  .cube-front { transform: translateZ(46px); }
+  .cube-back { transform: rotateY(180deg) translateZ(46px); }
+  .cube-right { transform: rotateY(90deg) translateZ(46px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(46px); }
+  .cube-top { transform: rotateX(90deg) translateZ(46px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(46px); }
+}
+@media (max-width: 1120px) {
+  .predict-board { min-height: 320px; }
+  .pb-question { font-size: 40px; }
+}
+@media (max-width: 740px) {
+  .predict-cube-scene { width: 118px; height: 118px; top: 44px; right: 8px; }
+  .predict-cube { width: 82px; height: 82px; margin: 18px auto; }
+  .cube-front { transform: translateZ(41px); }
+  .cube-back { transform: rotateY(180deg) translateZ(41px); }
+  .cube-right { transform: rotateY(90deg) translateZ(41px); }
+  .cube-left { transform: rotateY(-90deg) translateZ(41px); }
+  .cube-top { transform: rotateX(90deg) translateZ(41px); }
+  .cube-bottom { transform: rotateX(-90deg) translateZ(41px); }
+  .predict-board { padding: 18px; min-height: 0; }
+  .pb-question { font-size: 34px; }
+  .pb-side b { font-size: 32px; }
+}
+
 </style>
   <style>
 /* =====================================================================
@@ -3533,6 +3731,724 @@ button {
 </style>
   <style>
 /* =====================================================================
+   Игровой центр — вид «После входа» и служебный чекбокс предпросмотра
+   =====================================================================
+   После входа баннер (hero) и гостевой блок «01 / Профиль» скрываются,
+   вместо них показывается профиль с играми и прогрессом.
+
+   Список игр — данные в app.js (GAMES). Добавить игру = добавить объект
+   в GAMES: профиль, пропуск в шапке и прогресс перестроятся сами
+   (сетка карточек автоматическая).
+
+   Чекбокс «До входа / После входа» — локальный инструмент проверки,
+   в публичной сборке удаляется вместе с этим файлом.
+   ===================================================================== */
+
+/* ── Служебный чекбокс ────────────────────────────────────────────── */
+
+.auth-preview {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 140;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(10, 10, 13, 0.82);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.auth-preview__title {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.auth-preview__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-preview__track {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex: 0 0 36px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.2s ease;
+}
+
+.auth-preview__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.auth-preview__input:checked + .auth-preview__track {
+  background: var(--orange);
+}
+
+.auth-preview__input:checked + .auth-preview__track .auth-preview__thumb {
+  background: #0b0b0d;
+  transform: translateX(16px);
+}
+
+.auth-preview__input:focus-visible + .auth-preview__track {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.auth-preview__state {
+  min-width: 58px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.auth-preview:has(.auth-preview__input:checked) .auth-preview__state {
+  color: var(--orange);
+}
+
+/* ── Переключение видов ───────────────────────────────────────────── */
+
+body.is-auth .hero,
+body.is-auth #profile {
+  display: none;
+}
+
+body.is-auth .profile-hero {
+  display: block;
+}
+
+.profile-hero {
+  margin-top: 20px;
+}
+
+.profile-hero[hidden] {
+  display: none !important;
+}
+
+.profile-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.44fr);
+  grid-template-areas:
+    "main season"
+    "games games";
+  align-content: start;
+  gap: 30px 28px;
+  padding: 44px 48px 38px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 106, 19, 0.16), transparent 38%),
+    radial-gradient(circle at 2% 100%, rgba(255, 255, 255, 0.055), transparent 32%),
+    linear-gradient(135deg, #1a1a20 0%, #121216 48%, #0b0b0e 100%);
+  isolation: isolate;
+}
+
+.profile-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 49.85%, rgba(255, 255, 255, 0.05) 50%, transparent 50.15%);
+  pointer-events: none;
+}
+
+.profile-panel__word {
+  position: absolute;
+  right: -46px;
+  bottom: -86px;
+  z-index: -1;
+  font-family: "PF Din", sans-serif;
+  font-weight: 900;
+  font-size: 268px;
+  line-height: 0.7;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+  user-select: none;
+}
+
+/* ── Шапка профиля ────────────────────────────────────────────────── */
+
+.profile-panel__main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 22px;
+}
+
+.profile-panel__avatar {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 106, 19, 0.55);
+  border-radius: 50%;
+  background: var(--orange);
+  color: #0b0b0d;
+  font-family: "PF Din", sans-serif;
+  font-weight: 900;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 18px 40px rgba(255, 106, 19, 0.22);
+}
+
+.profile-panel__copy {
+  min-width: 0;
+}
+
+.profile-panel__name {
+  margin: 14px 0 16px;
+  font-family: "PF Din", "Jost", sans-serif;
+  font-weight: 900;
+  font-size: clamp(38px, 4.1vw, 60px);
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.profile-panel__name em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.profile-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+
+.profile-panel__meta > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-panel__meta b {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.profile-panel__meta em {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.profile-panel__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-panel__actions .btn {
+  min-height: 44px;
+  padding-inline: 20px;
+  font-size: 10px;
+}
+
+.profile-panel__actions .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ── Прогресс сезона ──────────────────────────────────────────────── */
+
+.profile-panel__season {
+  grid-area: season;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 26px 26px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 30%),
+    #0d0d11;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.season-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.season-head span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.season-head b {
+  font-family: "PF Din", sans-serif;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 0.9;
+  color: var(--orange);
+}
+
+.season-bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.season-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff8a3d, var(--orange));
+  transition: width 0.6s var(--ease);
+}
+
+.season-level {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.season-level b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.season-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.season-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.season-stats > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.season-stats b {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  font-feature-settings: "tnum";
+}
+
+.season-stats span {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Игры и прогресс ──────────────────────────────────────────────── */
+
+.profile-panel__games {
+  grid-area: games;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.progress-head h2 {
+  margin: 8px 0 0;
+  font-family: "PF Din", "Jost", sans-serif;
+  font-weight: 900;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.progress-head em {
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(236px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.028);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.pg-card:hover {
+  border-color: rgba(255, 106, 19, 0.4);
+  background: rgba(255, 255, 255, 0.045);
+  transform: translateY(-2px);
+}
+
+.pg-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-card__num {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.pg-card__name {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pg-card__badge {
+  margin-left: auto;
+  padding: 4px 8px;
+  border: 1px solid rgba(140, 233, 154, 0.3);
+  border-radius: 999px;
+  color: #8ce99a;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pg-card__bar {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pg-card__bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--orange);
+  transition: width 0.5s var(--ease);
+}
+
+.pg-card__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pg-card__meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pg-card__meta b {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pg-card__meta span {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 7px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.pg-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.pg-card__foot span {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pg-card__foot a,
+.pg-card__foot button {
+  padding: 0;
+  color: var(--orange);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pg-card__foot a:hover,
+.pg-card__foot button:hover {
+  color: #ffffff;
+}
+
+/* ── Скоро в центре ───────────────────────────────────────────────── */
+
+.soon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  flex-wrap: wrap;
+}
+
+.soon-row > span {
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.soon-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.soon-chip {
+  padding: 5px 11px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.soon-chip:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* ── Адаптив ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1280px) {
+  .profile-panel {
+    padding: 38px 38px 32px;
+  }
+
+  .profile-panel__word {
+    font-size: 230px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .profile-panel {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .profile-panel__name {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 900px) {
+  .profile-panel {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "season"
+      "games";
+    gap: 24px;
+    padding: 34px 30px 30px;
+  }
+
+  .profile-panel__main {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px 18px;
+  }
+
+  .profile-panel__avatar {
+    width: 78px;
+    height: 78px;
+    font-size: 27px;
+  }
+
+  .profile-panel__name {
+    font-size: clamp(34px, 6vw, 46px);
+  }
+
+  .profile-panel__word {
+    font-size: 190px;
+    right: -34px;
+    bottom: -60px;
+  }
+
+  .progress-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  .auth-preview {
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 11px;
+  }
+
+  .auth-preview__title {
+    display: none;
+  }
+
+  .auth-preview__state {
+    min-width: 50px;
+    font-size: 7px;
+  }
+
+  .profile-panel {
+    padding: 24px 20px 22px;
+    border-radius: var(--radius-lg);
+  }
+
+  .profile-panel__main {
+    grid-template-columns: 62px minmax(0, 1fr);
+  }
+
+  .profile-panel__avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 22px;
+  }
+
+  .profile-panel__name {
+    margin: 10px 0 12px;
+    font-size: 32px;
+  }
+
+  .profile-panel__meta {
+    gap: 8px 18px;
+  }
+
+  .profile-panel__meta em {
+    font-size: 10px;
+  }
+
+  .profile-panel__season {
+    padding: 20px 18px 18px;
+  }
+
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-head h2 {
+    font-size: 28px;
+  }
+
+  .profile-panel__actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+</style>
+  <style>
+/* =====================================================================
    МФЛ 1.2 — служебный переключатель версий
    Три иконки в центре шапки + полноэкранный предпросмотр в iframe.
    Это временный инструмент для локальной проверки; на публичной
@@ -3827,8 +4743,9 @@ body.has-device-preview {
       <span class="mobile-menu-head"><b>Меню</b><em>MFL · 2026</em></span>
       <a href="https://mfl.life/news/"><span>Новости</span></a>
       <a href="https://mfl.life/champs/19/"><span>Сезон</span></a>
-      <a href="./"><span>Игровой центр</span></a>
+      <a href="index.html"><span>Игровой центр</span></a>
       <a class="orange-round" href="https://mfl.life/game/predictor/"><span>Winline Pick Battle</span></a>
+      <a href="../predict/"><span>MFL Predict</span></a>
       <a href="https://mfl.life/game/fantasy/"><span>Фэнтези лига</span></a>
       <a href="https://mfl.life/players/"><span>Игроки</span></a>
       <a href="https://mfl.life/teams/"><span>Команды</span></a>
@@ -3838,7 +4755,21 @@ body.has-device-preview {
       <a href="../placeholders/"><span>Скелетоны/заглушки</span></a>
       <a href="https://mfl.life/champs/history/"><span>История сезонов</span></a>
     </div>
+      <nav class="device-switch" aria-label="Предпросмотр версии сайта">
+      <button class="device-switch__btn is-active" type="button" data-device="desktop" aria-pressed="true" title="Десктопная версия — 1440 px" aria-label="Десктопная версия">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="device-switch__btn" type="button" data-device="tablet" aria-pressed="false" title="Планшетная версия — 834 px" aria-label="Планшетная версия">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.8 18.3h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <button class="device-switch__btn" type="button" data-device="phone" aria-pressed="false" title="Телефонная версия — 390 px" aria-label="Телефонная версия">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.8 18.3h2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
 </header>
+
+  <!-- Служебный чекбокс: показывает страницу до входа и после входа.
+       Локальный инструмент, в публичной сборке удаляется. -->
 
   <main>
     <section class="container hero">
@@ -3849,13 +4780,13 @@ body.has-device-preview {
           <div class="eyebrow"><span class="eyebrow-dot"></span> MFL GAME CENTER · СЕЗОН 2027</div>
           <h1>Игровой<br><em>центр</em></h1>
           <p class="hero-lead">Один профиль. Все игры лиги. Один вход.</p>
-          <p class="hero-desc">Фэнтези, Winline Pick Battle, предсказания на сезон и MFL.FAN — в одном месте. Войди один раз и переключайся между режимами без новых регистраций.</p>
+          <p class="hero-desc">Фэнтези, Winline Pick Battle, MFL Predict и MFL.FAN — в одном месте. Войди один раз и переключайся между режимами без новых регистраций.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-open-auth>Войти в центр <span aria-hidden="true">↗</span></button>
             <a class="btn btn-ghost" href="#how">Как это работает</a>
           </div>
-          <div class="hero-stats" aria-label="Четыре игры, один профиль, один вход">
-            <div><b>4</b><span>игры лиги</span></div>
+          <div class="hero-stats" aria-label="Игры, профиль и один вход">
+            <div><b data-games-total>4</b><span>игры лиги</span></div>
             <div><b>1</b><span>профиль</span></div>
             <div><b>1</b><span>вход</span></div>
           </div>
@@ -3876,16 +4807,70 @@ body.has-device-preview {
                 <small id="passId">MFL · 000 000</small>
               </div>
             </div>
-            <div class="pass-games">
-              <div class="pass-game"><span class="pass-num">01</span><span>Фэнтези</span><em data-pass-status="fantasy">Войти</em></div>
-              <div class="pass-game"><span class="pass-num">02</span><span>Pick Battle</span><em data-pass-status="pickbattle">Войти</em></div>
-              <div class="pass-game"><span class="pass-num">03</span><span>Предсказания</span><em data-pass-status="predictor">Скоро</em></div>
-              <div class="pass-game"><span class="pass-num">04</span><span>MFL.FAN</span><em data-pass-status="fan">Войти</em></div>
-            </div>
+            <div class="pass-games" id="passGames"></div>
             <div class="pass-bottom">
               <div class="barcode" aria-hidden="true"></div>
               <span>Один аккаунт · все режимы</span>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Вид «После входа»: баннер заменяется профилем с играми и прогрессом. -->
+    <section class="container profile-hero" id="profileHero" hidden>
+      <div class="profile-panel">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="profile-panel__word" aria-hidden="true">MFL</div>
+
+        <div class="profile-panel__main">
+          <div class="profile-panel__avatar" id="heroAvatar">?</div>
+          <div class="profile-panel__copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> MFL GAME CENTER · СЕЗОН 2027</div>
+            <h1 class="profile-panel__name" id="heroName">Профиль</h1>
+            <div class="profile-panel__meta" aria-label="Данные профиля">
+              <span><b>MFL ID</b><em id="heroId">—</em></span>
+              <span><b>Ник</b><em id="heroNick">—</em></span>
+              <span><b>Клуб</b><em id="heroClub">—</em></span>
+            </div>
+          </div>
+          <div class="profile-panel__actions">
+            <button class="btn btn-primary" type="button" data-edit-profile>Редактировать профиль <span aria-hidden="true">↗</span></button>
+            <button class="btn btn-ghost" type="button" data-logout>Выйти</button>
+          </div>
+        </div>
+
+        <div class="profile-panel__season">
+          <div class="season-head">
+            <span>Прогресс сезона</span>
+            <b id="seasonValue">0%</b>
+          </div>
+          <div class="season-bar" role="progressbar" aria-label="Прогресс сезона" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="seasonBarWrap">
+            <i id="seasonBar"></i>
+          </div>
+          <div class="season-level">
+            <span>Уровень <b id="heroLevel">1</b></span>
+            <span id="heroXp">0 XP</span>
+          </div>
+          <div class="season-stats">
+            <div><b id="heroGamesCount">0</b><span>игры</span></div>
+            <div><b id="heroPoints">0</b><span>очков</span></div>
+            <div><b id="heroPlace">—</b><span>место</span></div>
+          </div>
+        </div>
+
+        <div class="profile-panel__games">
+          <div class="progress-head">
+            <div>
+              <span class="kicker">01 / Мой прогресс</span>
+              <h2>Игры и прогресс</h2>
+            </div>
+            <em id="gamesHint">—</em>
+          </div>
+          <div class="progress-grid" id="progressGrid"></div>
+          <div class="soon-row" id="soonRow" hidden>
+            <span>Скоро в центре</span>
+            <div class="soon-chips" id="soonChips"></div>
           </div>
         </div>
       </div>
@@ -3907,7 +4892,7 @@ body.has-device-preview {
             <div class="profile-copy">
               <span class="status-pill" id="profileStatus">Гость</span>
               <h3 id="profileName">Войди в игровой центр</h3>
-              <p id="profileEmail">Один аккаунт для Фэнтези, Pick Battle, предсказаний и MFL.FAN. Без повторных регистраций.</p>
+              <p id="profileEmail">Один аккаунт для Фэнтези, Pick Battle, MFL Predict и MFL.FAN. Без повторных регистраций.</p>
             </div>
           </div>
 
@@ -3917,12 +4902,7 @@ body.has-device-preview {
             <div><span>Доступ к играм</span><b id="profileAccess">—</b></div>
           </div>
 
-          <div class="profile-games" aria-label="Игры в профиле">
-            <div class="profile-game"><span class="profile-game-mark">01</span><span>Фэнтези</span><em data-profile-game="fantasy">Войти</em></div>
-            <div class="profile-game"><span class="profile-game-mark">02</span><span>Pick Battle</span><em data-profile-game="pickbattle">Войти</em></div>
-            <div class="profile-game"><span class="profile-game-mark">03</span><span>Предсказания</span><em data-profile-game="predictor">Скоро</em></div>
-            <div class="profile-game"><span class="profile-game-mark">04</span><span>MFL.FAN</span><em data-profile-game="fan">Войти</em></div>
-          </div>
+          <div class="profile-games" id="profileGames" aria-label="Игры в профиле"></div>
 
           <div class="profile-actions" id="profileActions">
             <button class="btn btn-primary" type="button" data-open-auth>Войти</button>
@@ -3941,7 +4921,7 @@ body.has-device-preview {
           </div>
           <div class="step">
             <span class="step-num">02</span>
-            <div><b>Выбери игру</b><p>Фэнтези, Pick Battle или предсказания. Докупать доступы не нужно.</p></div>
+            <div><b>Выбери игру</b><p>Фэнтези, Pick Battle или MFL Predict. Докупать доступы не нужно.</p></div>
           </div>
           <div class="step">
             <span class="step-num">03</span>
@@ -3996,18 +4976,25 @@ body.has-device-preview {
         <article class="game-card game-card--predict">
           <div class="game-top">
             <span class="game-num">03</span>
-            <span class="game-badge game-badge--soon">Скоро</span>
+            <span class="game-badge">Доступен</span>
           </div>
-          <div class="mini-bracket" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <div class="predict-cube-scene" aria-hidden="true">
+            <div class="predict-cube">
+              <span class="cube-face cube-front">PREDICT</span>
+              <span class="cube-face cube-back">MFC</span>
+              <span class="cube-face cube-right">ДА</span>
+              <span class="cube-face cube-left">НЕТ</span>
+              <span class="cube-face cube-top">67%</span>
+              <span class="cube-face cube-bottom">MFL</span>
+            </div>
           </div>
           <div class="game-body">
-            <h3>Предсказания<br>на сезон</h3>
-            <p>Жеребьёвка групп, победители и своя сетка плей-офф на сезон 2027.</p>
+            <h3>MFL<br>Predict</h3>
+            <p>Покупай «Да» или «Нет» на матчи МФЛ. Цена из пула, виртуальные MFC, расчёт после финального свистка.</p>
           </div>
           <div class="game-footer">
-            <span class="game-meta">Запуск вместе с сезоном</span>
-            <button class="game-open" type="button" data-game="predictor">Следить <span aria-hidden="true">→</span></button>
+            <span class="game-meta">Каждый тур · MFL Coins</span>
+            <a class="game-open" href="../predict/">Открыть <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -4035,46 +5022,31 @@ body.has-device-preview {
     <section class="container section section--predictions" id="predictions">
       <div class="prediction-panel">
         <div class="prediction-copy">
-          <span class="kicker">03 / Предсказания · сезон 2027</span>
-          <h2>Собери<br><em>свою сетку</em></h2>
-          <p>Почувствуй себя спортивным директором: угадай расклад групп, выведи команды в плей-офф и дойди до финала. Режим появится в игровом центре вместе со стартом сезона.</p>
+          <span class="kicker">03 / MFL PREDICT · УЖЕ ДОСТУПНО</span>
+          <h2>Покупай<br><em>исход матча</em></h2>
+          <p>Бинарные рынки на матчи МФЛ: «Да» или «Нет», цена складывается из пула. Виртуальные MFC, торговля до перерыва и расчёт после финального свистка.</p>
           <ol class="pred-steps">
-            <li><span>01</span>Жеребьёвка групп</li>
-            <li><span>02</span>Победители групп</li>
-            <li><span>03</span>Сетка плей-офф</li>
+            <li><span>01</span>Выбери рынок</li>
+            <li><span>02</span>Купи «Да» или «Нет»</li>
+            <li><span>03</span>Дождись расчёта</li>
           </ol>
-          <button class="btn btn-primary" type="button" data-notify>Сообщить о запуске <span aria-hidden="true">→</span></button>
+          <a class="btn btn-primary" href="../predict/">Открыть MFL Predict <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="bracket-board" aria-label="Пример сетки плей-офф">
-          <div class="bracket-head">
-            <span>Пример сетки <em class="bracket-scroll">· прокрутите →</em></span>
-            <span class="bracket-live"><i></i> режим готовится</span>
+        <div class="predict-board" aria-label="Пример рынка MFL Predict">
+          <div class="predict-board-head">
+            <span>Пример рынка</span>
+            <span class="bracket-live"><i></i> торгуется</span>
           </div>
-
-          <div class="bracket">
-            <div class="bracket-round bracket-round--r1">
-              <div class="bracket-match"><span class="team"><img src="data:image/png;base64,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" alt="">АМКАЛ</span><b>—</b><span class="team"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAwFBMVEUAAAD+/v7////29vbn5+jz8/P9/f1/f3/q6uu9vb3Nzc3y8vLY2Nnd3ePW1tfl5eapqanIyMjx8fGcnJzv7u/29vbi4uI/Pz9VVVWNjY2qqv9mZmY/P3+qjY0AAH//AADf3+HU4uIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUoFXgAAAAQHRSTlMA/QLNabVJBU4NKZEqJxYzBBByB4gxGwQDCQMFBAkCAWkSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMHmaagAAA9NJREFUeNrtmdty4yAMhhVhYhNT2zn0uIfuvv9Lrg0YAxY4oWRmOxPamw4un6VfEiADjAPhuCs22IAI4UDg5Qg9CWjKAVqgAEdWjnAkCW05QEMABujLATgBAKwL+kiSPqpMlB3kIXPIg4nFEwnorET5o7GpAPFUqDB3DCgSMmOAJ5cwj8bmbCxGUiEh0XVjAGnW6FKpMOFHSZ7kUzjkoNWSqykp1ZI4sJSP5lQQgB907agUu4rUOCcW6VRw8AgDlRdMAWQ0+Gsbi8lU4GqZS2yVSOm9KB9BIhVq+2o91AhPsVVipVe4c0ykdgXtatJHYnKfiNa4ZS6dCnEtG4y6j2sfJVOhsz7Cmt5G+YbMuJEKjo/A+IgfpBp82U1s6dUzh8r17Pxeewrw6QKQzeKpsSdSodJTv4xnz1PFSAIoCya3T8MA2Nu0ihGL66naTSBxM0CbM1vA6mmVefPQ//UAPADfAHAuAcB7AxYLMATg++7LgBpemC20EFrgnRayAIivXhl0AcsucsZ8gL+NuIAPexjpNTsH0DlbXQBAFN5RKNeC5S2HEHAMjMt0Ue9uhK6LEH7b50Q2YPw5mS2mRgxFftm5AZadB3z2xLAK01mhF7xPJtsj1P9dix77wQPwvQF45zwY4L6ZPK7f7u4IENDZS+f+DoDxyrRcFnMBGAf4V9pMwAnUHkNbcHLvuM95VyhFiADcViKftlPE2y0Yd7G3iAV+u1RrJTMA6uU2ANqRjiabAK+XwPoNCxqz/jLxnASop72eR5MCMKnd47Z3kxb8GQ9zU/fF7YfwOIALfSTq3D7PszqjRQD8qN/o77ozRABaVS/Qf58GUq3NyefolZkEoArltf+f/IywVi0CUA/W6KUc7+jOpRc41IutAbO8P9tVSpCAasu1AYAPen1P3tPUbYIIYW3oWL54DHCZs5eFKQFRwlqq0YwLDWgoeTcax+NNgCUTdAEwc2fy/KpTIjUEHLkXg3qVfgVgxoHndqXbVofbC/7W5FzHfEB7JuRNun/xkh9Mc1a/ty5AR6LwHdpf27cXhNSzryfAZKbWZn+DvEEHlZK6sQCDvKwsvZ4g/NQxUrMZMP01rB+5heBJzYWV+odeaOyes5vlDaT2hJizuuqMi64onptGrENE/64Crcv77EMFuXJEmCrn3M9Ko0eoNCWTPZfgl1cj9RflTUktr9wb86VuoIi8ft3wpK5uLZ7X2PAa+Vx++pL7ne9fsQ9GhdYH4mxRRF7fTTL4rKZDtiTBk9qcJ8oSgqNz4fV9qXsovryWundK9z2GrkL5xfO6nbS9Td5/sUY1rAnt1sUAAAAASUVORK5CYII=" alt="">BROKE BOYS</span></div>
-              <div class="bracket-match"><span class="team"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAwFBMVEUAAAD///////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMq5OnAAAAQHRSTlMA/QQvz01uj64AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYO+PNQAAA6RJREFUeNq1WWGXBREIpYj//4t3DPOGmULD9mHPmX0R96YSY4qAITr+glmUNIMPzDyHARtx2cQxGoMNhjOA1tqAxsDS8iEc0xBrAGwSgs+bONFxaRLkVglw/mad/4ZTGoPxnMICa8CUX79RkcHP4gQDZC8JoKQigX8Pj+xgMN7eoqLiBr8MFgxgZUBBRQ1+Fi8YANtInHPZhGZoRyI/Doxr9RIVo0204NuOEyUD4anpBtHjCX4ZJYyp3WiOihf4ZeMCsq0b3eoSFVdceAmJBtCywrps+g/x+l40AI4f8caJB7/vRHWweMkjetRx4b0ckA2Ig5rowbqmHQQK0Y1eVHTR6TlRGoo9Az8qMHbVvHz+Jb9rqRiqQD+o95cXaLxJTeBVykyQhyFOM442TH5RP70i0X7BSVkqDI4Si46yTACjoCJ+KddgmoqvhdQsFQul4AwV6gpKR8WOcrxDxWfwJ6lYAX+CilXwB9FjA/gMFW4z+AxObjP4rMsuXuNGOFEw/7P8m+nt/L59da+HsqdtN83veLHXUdmIF7c5kxiz91DRzTobqBjkzVUqJjL/ChWTtUuAf035n3FS1Y/66PGlslNQ8amGn3dZ+Fhdz1KhKkr1VKjBV1IxBp9Gv0P/Dji6AqYVjq6B0LnF4hTGn+/J/Zv+5SUrN/1er6Ly86pE0vYq4mTQ7Pqy2G3R9Iu6sQqVHS8ndrwEKryyZwednh3penakzFgCFVE0ELQBjD8VThgCL45pqvP7pgLmeteTSYShAme675rmybMH6cfvB7pE3l6wpGBRO5G6ZGupkF5A4qhbPdspc4IXubUb6uAVqjjRSrXZf0crL4Fr9fLlsvxLIO24VOToEXkDftdrLJIYLHbd6ECcHhop/28+K31JQbXQWpkdOFRotX0tmLfriUIg8vXWj+UeCtAo4DA6PgNqeJRid+u+vBD5h0LAUeXYpoSj8eGFmidHaP96ifJdC8VAvISuCJ4+6gng9+V/CmVp2M2A2UClEUts/a3Znc4Cv/W6SiH0y67bAF2CUIDKLkjuEMhxM+8oK9ClEDovpSwHHqpNp3nrw5A08YQQLgXsPtNxBrBGFdpDtmAghiIXAuWY4uHr9wXjNuAvBZqECB45COuPxkDG8Epg2CuKagN4x5bs5cEj+uDafH4aKLVaVujWjY0Bc0et+CraWgPPYi0CjENFbaCtPWMFcDbwKE4DjE5yPFy98oMze5RFurba+GliKAqRmIz4B+z6GzUPAvP0AAAAAElFTkSuQmCC" alt="">ФК 10</span><b>—</b><span class="team"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAwFBMVEUAAAD9/f0EBQT///9JSkmDhIN6enr9/f0UFRRVVVWnp6c6Ojrm5ufW1tbJycmXl5cmJiZmZma1tbX5+fn5+fnp6en09PTX19fm5ub39/d/f3/x8fGqqqqfoKA/QD/Nzc2/v7/u7u5/gH/f4N8eIB+foJ9fX2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAjiGoNAAAAQHRSTlMA/v8C////Tf//////////////s8otcQ4UjwI1A///CAVO//////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXb/EfQAABIRJREFUeNrtmnl32ygQwDUYMOKSkOTYTrptt3t8/4+4A0KHHTVCWG7f2xf+cKxrfpqTAacobsahOMJD44giPhr/F4DkWUMmAyjJGjQZUOYBymcDtmlArdZMNFaU5ocznFgramuNtcQZa0xpG8JNSSpTKTxpDd0K0GDxi4FagmTACIBQAAaAMNDGOPhLaKiJAU2NxjNbATVKqoAbUAb+4QOgEQHACFFgS2j8baAIh2qziUaA81G7CJB439dwdyZAUEYNVAEg8WHxdQBIVStAuwgMHAk8E6Br7wmNnpA/QpIKCrIH4ClvG0lQNMLzNeDoAGi8BpYFQNUDLKPocK+BBLRVNgC1t6D56IMS2NwHFu+z6COd7WTmAdYNAJTjyAzgjWOC7VweQAUNKjSMB2hQ+LooQ3knKwoW3aQAMw5UDgCV9yGuoSx9olX46lVfkHX4i9lG0DuoRAUuCyCYrCjhTNSsxHglnFMWhgt/KeNEMY4X8KJi9JdU040a+IGf/huJn/7oF84H4h64LYrY0qTIBnTtJJZzrY2VvM4C0OU5XfaimJ6frOr9ACEcRXN3VqvdAH94Qc2701rsBxDE/UyznTQQeuG8/ns/H7jFC26/KGoWLzTZAD0bRlfLFsJ2IxtA+6IxjDDND+owOR3UuQB1VyD+HUX6rJ4covYC8LlR4rTRa7oTgM3dSkj1PIC8PfwEfAI+AZ+ABECZPx98CKhLGkYpnqRBdus4Apyi4xDPAMxHiV3R7wSk77Y4v8h7FuCEd/GwCNwM8B3AKQmAy1SRAWBJgEt81mwH+AbgUryuAL53gJsDyx3iCgAf6S4rGuDlFtvFWT8ybx1XAKh0tyYfr1/7PnDo2ei8b/ww0XxcXBMAL30iqLRSEVfnLJailwRADKPBy4nVVPRf34ovq4Az9F6WSQA+Hfg29byqQe9l74RyiwZlnzntuvzoBDeuxZIAfpXpklwwOKEZbZQEkDFxTgmA4vDaTQuWRADtLdS9JsiPNuLjnlQCwERvp1hosJGJ5TcJ4GJUJ1loiKMyPpQAGF6mTZMfJx0bn0oAuGjOYyKgOHzppp3BdYCN03H37ZAKCCp4xVUKQG1VAAl+UgiBxNZLBYuTZXdOlo9v8uewCWRWOjvm546Q9BsUGALJi1BrJqIx59vVOvo+F0J4kI8X4mLIl9MWBYZ0hvo94G4rIc5kiUk8A/Shashi83NbyH0Edd8P2wD4Pm8/b9+iCr3/ZYaBpkgKQXgz1N0mKoOtEXTbX4RsuG9OZjuNwSXXHPnohhCr7wjDLhcf5bfFIQeAT53bBSv1TtB0kn/Jkx86jG60xa2NGjHuRnXnIlO+J3wLhEbcLmS0m7awH5Efmu12FpGDkUL+0eDt9iH5QYcQS+/DtS8Z7eEx+YXv9kPRAHujBO13G1+KR+WHaD3e/g6B1aca/wXhYfkzR+CvjrHe9T1feyn2EB8IgxLhd++YynuYZ2amyzXWn5jIV3z912K/ge/61k5lrn3b8fVHJYpjB5N1dpbfI87BTtfzM8RHO5267rTNOv8BXF5L68e2TjIAAAAASUVORK5CYII=" alt="">СИНДЕКАТ</span></div>
-              <div class="bracket-match"><span class="team"><img src="data:image/png;base64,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" alt="">2DROTS</span><b>—</b><span class="team"><img src="data:image/png;base64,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" alt="">PRIME SQUAD</span></div>
-              <div class="bracket-match"><span class="team"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAwFBMVEUAAAD+/v7+/v7+/v7+/v7+/v7+/v7+/v7+/v6/v7/j4+OqqqoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyp/odAAAAQHRSTlMA/AdPz40rrW0ECQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdjPqQgAAA3RJREFUeNrtmtuW5CAIRRUQ7O7//99B1JQmqVkVL/Mwq32oS7raLQfQBHXu8wbgQERf3J6m/SN5T5w+7ejfQfDWottghA6ayZemMn3B6uE7TF0Tl7fFMlV5wrd+FpNppa8PedA+u2gyrTOi7fKMWzP8QxTrEV6CrZApBb+5Fa3f5GyL0lW+roO1/FVlLJrql/mUgK6fNOgSrgwdeT74FQVOXoBoFw7tYDL4Ifu2B9jfpZj3NRf82hNeLcD0q/GUOII/O1QuFkDr68cpAY35pvUNgMw3wynRBr9/A2iiK8EeGdAFfweAFtClxOd+gCx/PBzRAKCzoMZAqJ8+BQRfBBZ/AhzsCsjy40OA9hKqup4aAEsd9gHQoahd9NiCAJD7D9wAfM1slwBSVlEw3FNAiSRV4wRIji2Aor5G0DAgqc2I3ADI0ioDXBZuAoA1+BqJknwZADmgpwBp3mSGAgjoz1E0bwF0YWpxtBLgOidfE20WEBDx/VQhIjQJuGRya0GKorAFUDJ5RRS9teA7ZUT+6SgAOGJpMf1z+pqW4hij9gjtVRgD9EsE1LWueyvv84D+buN6aQjwoE07+a+NFkTR39sv4P8CCG0GYNgMAN4LEFvfNgJinp/3Afjd1UWAtO7ATkBai5sbsGUAqo1z2au2ZYB4TPt1HbMW1kl0fZ4vt3jLfGDP840Fx7PVOie3Ja5XfXBlFJV6VJaHtoRpsUH735MHlLQH2AcIDmpJTbYAOA8/vcYdAFNI6y5JJtgBCGXklhKyAYBH8IezRksA1BbHGdYDQjdolPUW/N54fQRIT2MQ9wEYdRMKb67Pr8l5/By1uKXTdixer6vyHIBQ2JZH0vVeCASZrcbAhCWjxwBQbkMDC9str/wEiche7bA6hdpR5u3nJbVaFMx1YwocbIaITkdPQLkQEnyME0XBV1kTJRpAJwuOKgcKZIm8WTJa1nwVZqk6U/fQIBJmJ6f7LhoszN6UlsuKkPwd20eEsdLyTXG8KcG2U/Vocfxa3j8QIt0T/nh5v9udY7mb4sLEBkW/xfJzN/9kn07tOnbmI10KIJ2M09tcrl/nj+Cf2ebqN+q66EG3ZKPuZqvxEvzTO7JwTYmlm6X9dm/qdyr4P0mJueD/YNfRrd9y71Nix6GBm2MPuPx0yPngxobTJ5uPnvyDwzODx3/+AC1XIDLrCA4JAAAAAElFTkSuQmCC" alt="">СКА РОСТОВ</span><b>—</b><span class="team"><img src="data:image/png;base64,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" alt="">LIT ENERGY</span></div>
-            </div>
-
-            <div class="bracket-round bracket-round--r2">
-              <div class="bracket-match bracket-match--empty"><span class="team team--empty">Победитель 1</span><b>—</b><span class="team team--empty">Победитель 2</span></div>
-              <div class="bracket-match bracket-match--empty"><span class="team team--empty">Победитель 3</span><b>—</b><span class="team team--empty">Победитель 4</span></div>
-            </div>
-
-            <div class="bracket-round bracket-round--r3">
-              <div class="bracket-match bracket-match--empty"><span class="team team--empty">Финалист 1</span><b>—</b><span class="team team--empty">Финалист 2</span></div>
-              <div class="bracket-trophy">
-                <span class="trophy-mark" aria-hidden="true">★</span>
-                <span>Чемпион<br>сезона 2027</span>
-              </div>
-            </div>
+          <div class="pb-question">АМКАЛ победит?</div>
+          <div class="pb-teams"><span>АМКАЛ</span><b>1:0</b><span>2DROTS</span></div>
+          <div class="pb-sides">
+            <div class="pb-side pb-yes"><span>Да</span><b>0,67</b><em>67%</em></div>
+            <div class="pb-side pb-no"><span>Нет</span><b>0,33</b><em>33%</em></div>
           </div>
-
-          <p class="bracket-note">Сетка показана как эскиз режима. Состав групп и команд появится после жеребьёвки.</p>
+          <div class="pb-bar"><i style="width:67%"></i></div>
+          <div class="pb-meta"><span>Пул 20 000 MFC</span><span>1 842 участника</span></div>
+          <div class="pb-foot"><span>Торги до 45:00</span><span>Расчёт после финала</span></div>
         </div>
       </div>
     </section>
@@ -4134,7 +5106,7 @@ body.has-device-preview {
         <div class="auth-games">
           <span>Фэнтези</span>
           <span>Pick Battle</span>
-          <span>Предсказания</span>
+          <span>MFL Predict</span>
         </div>
       </aside>
 
@@ -4244,7 +5216,7 @@ body.has-device-preview {
       <button class="modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
       <span class="kicker">MFL ID · настройки</span>
       <h3 id="profileModalTitle">Редактировать профиль</h3>
-      <p class="profile-modal-lead">Эти данные видны в Фэнтези, Pick Battle и предсказаниях.</p>
+      <p class="profile-modal-lead">Эти данные видны в Фэнтези, Pick Battle и MFL Predict.</p>
 
       <form id="profileForm">
         <div class="form-grid">
@@ -4512,6 +5484,73 @@ body.has-device-preview {
 
   const STORAGE_KEY = "mflGameCenterAccount";
   const SESSION_KEY = "mflGameCenterSession";
+  const PREVIEW_KEY = "mflGameCenterPreviewAuth";
+
+  /* ---------- Игры игрового центра ----------
+     Единственный список игр. Добавить игру = добавить объект сюда:
+     профиль, пропуск в шапке, прогресс и счётчики перестроятся сами.
+     status: "active" — игра запущена, "soon" — ещё готовится. */
+  const GAMES = [
+    {
+      id: "fantasy",
+      num: "01",
+      name: "Фэнтези",
+      status: "active",
+      href: "https://mfl.life/game/fantasy/",
+      stage: "Тур {n} из 20"
+    },
+    {
+      id: "pickbattle",
+      num: "02",
+      name: "Pick Battle",
+      status: "active",
+      href: "https://mfl.life/game/predictor/",
+      stage: "Тур {n} из 18"
+    },
+    {
+      id: "predictor",
+      num: "03",
+      name: "MFL Predict",
+      status: "active",
+      href: "../predict/",
+      stage: "Каждый тур · MFL Coins"
+    },
+    {
+      id: "fan",
+      num: "04",
+      name: "MFL.FAN",
+      status: "active",
+      href: "https://mfl.fan",
+      stage: "Сезон 2027 · {n} матчей"
+    },
+    /* Черновые слоты: подтверждённых игр пока нет, нужны, чтобы проверять
+       профиль на 6+ играх. Переименовать или удалить — одна строка. */
+    {
+      id: "predict-cup",
+      num: "05",
+      name: "Кубок прогнозов",
+      status: "soon"
+    },
+    {
+      id: "cyber",
+      num: "06",
+      name: "Киберлига",
+      status: "soon"
+    }
+  ];
+
+  /* Демо-профиль для чекбокса «После входа», когда реального входа нет. */
+  const DEMO_PROFILE = {
+    id: "demo",
+    number: "482193",
+    name: "Тест Тестов",
+    nick: "test_testov",
+    email: "test.testov@example.com",
+    club: "Титан",
+    createdAt: "2027-01-12T10:00:00.000Z",
+    demo: true
+  };
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -4524,6 +5563,28 @@ body.has-device-preview {
     passAvatar: $("#passAvatar"),
     passName: $("#passName"),
     passId: $("#passId"),
+    passGames: $("#passGames"),
+    profileGames: $("#profileGames"),
+    authPreview: $("#authPreview"),
+    authPreviewState: $("[data-auth-preview-state]"),
+    profileHero: $("#profileHero"),
+    heroAvatar: $("#heroAvatar"),
+    heroName: $("#heroName"),
+    heroId: $("#heroId"),
+    heroNick: $("#heroNick"),
+    heroClub: $("#heroClub"),
+    seasonValue: $("#seasonValue"),
+    seasonBar: $("#seasonBar"),
+    seasonBarWrap: $("#seasonBarWrap"),
+    heroLevel: $("#heroLevel"),
+    heroXp: $("#heroXp"),
+    heroGamesCount: $("#heroGamesCount"),
+    heroPoints: $("#heroPoints"),
+    heroPlace: $("#heroPlace"),
+    gamesHint: $("#gamesHint"),
+    progressGrid: $("#progressGrid"),
+    soonRow: $("#soonRow"),
+    soonChips: $("#soonChips"),
     profileAvatar: $("#profileAvatar"),
     profileStatus: $("#profileStatus"),
     profileName: $("#profileName"),
@@ -4568,6 +5629,7 @@ body.has-device-preview {
   };
 
   let profile = loadProfile();
+  let authPreview = loadPreviewState(profile);
   let authMode = "login";
   let authScreen = "login";
   let lastFocused = null;
@@ -4599,8 +5661,36 @@ body.has-device-preview {
     return loadAccount();
   }
 
+  /* Состояние служебного чекбокса: «до входа» или «после входа». */
+  function loadPreviewState(account) {
+    try {
+      const raw = localStorage.getItem(PREVIEW_KEY);
+      if (raw === "1") return true;
+      if (raw === "0") return false;
+    } catch (error) {
+      /* локальный прототип */
+    }
+    return Boolean(account);
+  }
+
+  function savePreviewState() {
+    try {
+      localStorage.setItem(PREVIEW_KEY, authPreview ? "1" : "0");
+    } catch (error) {
+      /* ignore */
+    }
+  }
+
+  /* Кого показываем: реальный профиль, демо-профиль (чекбокс) или гостя. */
+  function currentProfile() {
+    if (!authPreview) return null;
+    return profile || DEMO_PROFILE;
+  }
+
   function saveProfile(data) {
     profile = data;
+    authPreview = true;
+    savePreviewState();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       localStorage.setItem(SESSION_KEY, "1");
@@ -4612,6 +5702,8 @@ body.has-device-preview {
 
   function clearProfile() {
     profile = null;
+    authPreview = false;
+    savePreviewState();
     try {
       localStorage.setItem(SESSION_KEY, "0");
     } catch (error) {
@@ -4649,60 +5741,235 @@ body.has-device-preview {
   }
 
   function render() {
-    const logged = Boolean(profile);
-    const displayName = logged ? (profile.nick || profile.name) : "Гость";
-    const id = logged ? formatId(profile.number) : "MFL · 000 000";
+    const viewer = currentProfile();
+    const logged = Boolean(viewer);
+    const activeGames = GAMES.filter((game) => game.status === "active");
+    const soonGames = GAMES.filter((game) => game.status !== "active");
 
-    els.passAvatar.textContent = logged ? initials(profile.name || profile.nick) : "?";
-    els.passName.textContent = logged ? profile.nick || profile.name : "Гость";
+    document.body.classList.toggle("is-auth", logged);
+    if (els.profileHero) els.profileHero.hidden = !logged;
+
+    renderPreviewSwitch();
+    renderGameLists(logged);
+
+    $$("[data-games-total]").forEach((node) => {
+      node.textContent = String(activeGames.length);
+    });
+
+    const displayName = logged ? (viewer.nick || viewer.name) : "Гость";
+    const id = logged && viewer.number ? formatId(String(viewer.number)) : "MFL · 000 000";
+
+    els.passAvatar.textContent = logged ? initials(viewer.name || viewer.nick) : "?";
+    els.passName.textContent = displayName;
     els.passId.textContent = id;
 
-    els.profileAvatar.textContent = logged ? initials(profile.name || profile.nick) : "?";
+    els.profileAvatar.textContent = logged ? initials(viewer.name || viewer.nick) : "?";
     els.profileAvatar.classList.toggle("is-filled", logged);
     els.profileStatus.textContent = logged ? "Профиль активен" : "Гость";
     els.profileStatus.classList.toggle("is-online", logged);
-    els.profileName.textContent = logged ? (profile.name || profile.nick) : "Войди в игровой центр";
+    els.profileName.textContent = logged ? (viewer.name || viewer.nick) : "Войди в игровой центр";
     els.profileEmail.textContent = logged
-      ? `${profile.email} · ${profile.nick || "без ника"}`
-      : "Один аккаунт для Фэнтези, Pick Battle, предсказаний и MFL.FAN. Без повторных регистраций.";
+      ? `${viewer.email} · ${viewer.nick || "без ника"}`
+      : "Один аккаунт для Фэнтези, Pick Battle, MFL Predict и MFL.FAN. Без повторных регистраций.";
     els.profileId.textContent = logged ? id : "—";
-    els.profileClub.textContent = logged ? (profile.club || "Не выбран") : "—";
-    els.profileAccess.textContent = logged ? "3 игры · 1 скоро" : "—";
-
-    const statusNodes = [...$$("[data-pass-status]"), ...$$("[data-profile-game]")];
-    statusNodes.forEach((node) => {
-      const game = node.dataset.passStatus || node.dataset.profileGame;
-      if (game === "predictor") {
-        node.textContent = "Скоро";
-        node.classList.remove("is-open");
-      } else {
-        node.textContent = logged ? "Доступ" : "Войти";
-        node.classList.toggle("is-open", logged);
-      }
-    });
+    els.profileClub.textContent = logged ? (viewer.club || "Не выбран") : "—";
+    els.profileAccess.textContent = logged
+      ? `${activeGames.length} ${gamesWord(activeGames.length)} · ${soonGames.length} скоро`
+      : "—";
 
     const heroAuthButton = document.querySelector(".hero-actions [data-open-auth]");
     if (heroAuthButton) {
-      heroAuthButton.innerHTML = logged
+      heroAuthButton.innerHTML = profile
         ? 'Мой профиль <span aria-hidden="true">↗</span>'
         : 'Войти в центр <span aria-hidden="true">↗</span>';
     }
 
+    if (els.mobileLoginText) els.mobileLoginText.textContent = profile ? "Профиль" : "Войти";
+    if (els.mobileLogin) els.mobileLogin.classList.toggle("is-logged", Boolean(profile));
+
     if (logged) {
-      if (els.mobileLoginText) els.mobileLoginText.textContent = "Профиль";
-      if (els.mobileLogin) els.mobileLogin.classList.add("is-logged");
+      renderDashboard(viewer, activeGames, soonGames);
       els.profileActions.innerHTML = `
         <button class="btn btn-primary" type="button" data-edit-profile>Редактировать профиль</button>
         <button class="btn btn-ghost" type="button" data-logout>Выйти</button>
-        <span class="profile-hint">${profile.club ? "Клуб: " + escapeHtml(profile.club) : "Клуб не выбран"}</span>
+        <span class="profile-hint">${viewer.club ? "Клуб: " + escapeHtml(viewer.club) : "Клуб не выбран"}</span>
       `;
     } else {
-      if (els.mobileLoginText) els.mobileLoginText.textContent = "Войти";
-      if (els.mobileLogin) els.mobileLogin.classList.remove("is-logged");
       els.profileActions.innerHTML = `
         <button class="btn btn-primary" type="button" data-open-auth>Войти</button>
         <span class="profile-hint">Один вход — все игры лиги</span>
       `;
+    }
+  }
+
+  /* ---------- Рендер игр и прогресса ---------- */
+
+  function gamesWord(count) {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return "игра";
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "игры";
+    return "игр";
+  }
+
+  function formatNumber(value) {
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
+  function splitName(value) {
+    const parts = String(value || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return { first: "Профиль", rest: "" };
+    if (parts.length === 1) return { first: parts[0], rest: "" };
+    return { first: parts[0], rest: parts.slice(1).join(" ") };
+  }
+
+  /* Числа прогресса стабильны для аккаунта: считаются из его id и id игры.
+     В прототипе это демо-данные; при появлении API сюда подставятся реальные. */
+  function gameProgress(game, account) {
+    const seed = hashSeed(`${account.id || account.number}::${game.id}`);
+    const percent = 28 + (seed % 62);
+    const points = 420 + (seed % 1180);
+    const place = 380 + (seed % 7800);
+    const stage = String(game.stage || "Сезон 2027").replace("{n}", String(6 + (seed % 13)));
+    return {
+      percent,
+      points,
+      place: "#" + formatNumber(place),
+      placeValue: place,
+      stage
+    };
+  }
+
+  function hashSeed(value) {
+    let hash = 0;
+    const text = String(value);
+    for (let i = 0; i < text.length; i += 1) {
+      hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+    }
+    return hash;
+  }
+
+  function renderPreviewSwitch() {
+    if (els.authPreview) els.authPreview.checked = authPreview;
+    if (els.authPreviewState) {
+      els.authPreviewState.textContent = authPreview ? "После входа" : "До входа";
+    }
+  }
+
+  function renderGameLists(logged) {
+    const rows = GAMES.map((game) => {
+      const isSoon = game.status !== "active";
+      const state = isSoon ? "Скоро" : logged ? "Доступ" : "Войти";
+      const cls = !isSoon && logged ? " is-open" : "";
+      return { game, state, cls };
+    });
+
+    if (els.passGames) {
+      els.passGames.innerHTML = rows
+        .map(
+          ({ game, state, cls }) => `
+        <div class="pass-game">
+          <span class="pass-num">${game.num}</span>
+          <span>${escapeHtml(game.name)}</span>
+          <em class="${cls.trim()}">${state}</em>
+        </div>`
+        )
+        .join("");
+    }
+
+    if (els.profileGames) {
+      els.profileGames.innerHTML = rows
+        .map(
+          ({ game, state, cls }) => `
+        <div class="profile-game">
+          <span class="profile-game-mark">${game.num}</span>
+          <span>${escapeHtml(game.name)}</span>
+          <em class="${cls.trim()}">${state}</em>
+        </div>`
+        )
+        .join("");
+    }
+  }
+
+  function progressCardHTML(game, data) {
+    const action = game.href
+      ? `<a href="${game.href}" target="_blank" rel="noopener">Открыть ↗</a>`
+      : `<button type="button" data-soon-game="${game.id}">Скоро</button>`;
+
+    return `
+      <article class="pg-card">
+        <div class="pg-card__top">
+          <span class="pg-card__num">${game.num}</span>
+          <span class="pg-card__name">${escapeHtml(game.name)}</span>
+          <span class="pg-card__badge">Играю</span>
+        </div>
+        <div class="pg-card__bar" role="progressbar" aria-label="Прогресс: ${escapeHtml(game.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${data.percent}">
+          <i style="width:${data.percent}%"></i>
+        </div>
+        <div class="pg-card__meta">
+          <div><b>${data.percent}%</b><span>прогресс</span></div>
+          <div><b>${formatNumber(data.points)}</b><span>очков</span></div>
+          <div><b>${data.place}</b><span>место</span></div>
+        </div>
+        <div class="pg-card__foot">
+          <span>${escapeHtml(data.stage)}</span>
+          ${action}
+        </div>
+      </article>`;
+  }
+
+  function renderDashboard(viewer, activeGames, soonGames) {
+    const displayName = viewer.name || viewer.nick || "Профиль";
+    const name = splitName(displayName);
+
+    els.heroAvatar.textContent = initials(displayName);
+    els.heroName.innerHTML = name.rest
+      ? `${escapeHtml(name.first)}<br><em>${escapeHtml(name.rest)}</em>`
+      : escapeHtml(name.first);
+    els.heroId.textContent = viewer.number ? formatId(String(viewer.number)) : "—";
+    els.heroNick.textContent = viewer.nick
+      ? "@" + String(viewer.nick).trim().replace(/\s+/g, "_").toLowerCase()
+      : "—";
+    els.heroClub.textContent = viewer.club || "Не выбран";
+
+    const progress = activeGames.map((game) => ({ game, data: gameProgress(game, viewer) }));
+    const totalPoints = progress.reduce((sum, item) => sum + item.data.points, 0);
+    const totalPercent = progress.length
+      ? Math.round(progress.reduce((sum, item) => sum + item.data.percent, 0) / progress.length)
+      : 0;
+    const level = 1 + Math.floor(totalPoints / 700);
+    const xpInLevel = totalPoints % 700;
+    const bestPlace = progress.length
+      ? progress.reduce((best, item) => Math.min(best, item.data.placeValue), Number.POSITIVE_INFINITY)
+      : null;
+
+    els.seasonValue.textContent = `${totalPercent}%`;
+    els.seasonBar.style.width = `${totalPercent}%`;
+    if (els.seasonBarWrap) els.seasonBarWrap.setAttribute("aria-valuenow", String(totalPercent));
+    els.heroLevel.textContent = String(level);
+    els.heroXp.textContent = `${formatNumber(xpInLevel)} / 700 XP`;
+    els.heroGamesCount.textContent = String(progress.length);
+    els.heroPoints.textContent = formatNumber(totalPoints);
+    els.heroPlace.textContent = bestPlace === null ? "—" : "#" + formatNumber(bestPlace);
+
+    if (els.gamesHint) {
+      els.gamesHint.textContent = `${activeGames.length} ${gamesWord(activeGames.length)} · ${soonGames.length} скоро`;
+    }
+
+    if (els.progressGrid) {
+      els.progressGrid.innerHTML = progress
+        .map((item) => progressCardHTML(item.game, item.data))
+        .join("");
+    }
+
+    if (els.soonRow) els.soonRow.hidden = soonGames.length === 0;
+    if (els.soonChips) {
+      els.soonChips.innerHTML = soonGames
+        .map(
+          (game) =>
+            `<button class="soon-chip" type="button" data-soon-game="${game.id}">${escapeHtml(game.name)}</button>`
+        )
+        .join("");
     }
   }
 
@@ -4762,7 +6029,7 @@ body.has-device-preview {
     },
     register: {
       title: "Создай<br>MFL ID.",
-      text: "Один профиль для Фэнтези, Pick Battle, предсказаний и MFL.FAN."
+      text: "Один профиль для Фэнтези, Pick Battle, MFL Predict и MFL.FAN."
     },
     recovery: {
       title: "Вернём<br>доступ.",
@@ -4857,6 +6124,11 @@ body.has-device-preview {
 
   function openProfileEditor() {
     if (!profile) {
+      if (authPreview) {
+        showToast("Это демо-профиль для предпросмотра. Войдите, чтобы редактировать свои данные.");
+        openAuth();
+        return;
+      }
       openAuth();
       return;
     }
@@ -4888,9 +6160,39 @@ body.has-device-preview {
     els.mobileLogin.addEventListener("click", () => {
       closeMobileMenu();
       if (profile) {
-        document.querySelector("#profile").scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        openAuth();
+        showProfileView();
+        return;
+      }
+      if (authPreview) {
+        scrollToProfileHero();
+        return;
+      }
+      openAuth();
+    });
+  }
+
+  /* Показать вид «после входа» (для реального профиля). */
+  function showProfileView() {
+    authPreview = true;
+    savePreviewState();
+    render();
+    scrollToProfileHero();
+  }
+
+  function scrollToProfileHero() {
+    const hero = document.querySelector("#profileHero");
+    if (hero && !hero.hidden) {
+      hero.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  if (els.authPreview) {
+    els.authPreview.addEventListener("change", () => {
+      authPreview = els.authPreview.checked;
+      savePreviewState();
+      render();
+      if (authPreview && !profile) {
+        showToast("Демо-профиль: так страница выглядит после входа. Войдите, чтобы менять данные.");
       }
     });
   }
@@ -4906,7 +6208,11 @@ body.has-device-preview {
     if (authTrigger) {
       event.preventDefault();
       if (profile) {
-        document.querySelector("#profile").scrollIntoView({ behavior: "smooth", block: "start" });
+        showProfileView();
+        return;
+      }
+      if (authPreview) {
+        scrollToProfileHero();
         return;
       }
       openAuth(authTrigger.dataset.openAuth === "register" ? "register" : "login");
@@ -4930,26 +6236,21 @@ body.has-device-preview {
       return;
     }
 
-    if (event.target.closest("[data-notify]")) {
-      if (!profile) {
-        openAuth();
-        showToast("Войдите, чтобы сохранить заявку на запуск предсказаний.");
-      } else {
-        showToast("Предсказания готовятся. Режим откроется вместе со стартом сезона 2027.");
-      }
+    const soonButton = event.target.closest("[data-soon-game]");
+    if (soonButton) {
+      const soonGame = GAMES.find((item) => item.id === soonButton.dataset.soonGame);
+      showToast(
+        `${soonGame ? soonGame.name : "Этот режим"} ещё готовится. Откроем вместе со стартом сезона 2027.`
+      );
       return;
     }
 
     const gameButton = event.target.closest("[data-game]");
     if (gameButton) {
       const game = gameButton.dataset.game;
-      if (!profile) {
+      if (!currentProfile()) {
         openAuth();
         showToast("Сначала войдите в игровой центр — один раз для всех игр.");
-        return;
-      }
-      if (game === "predictor") {
-        showToast("Режим «Предсказания» ещё готовится. Запустим его вместе с сезоном 2027.");
         return;
       }
       if (gameButton.dataset.href) {
