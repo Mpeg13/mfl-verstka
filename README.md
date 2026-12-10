@@ -5,6 +5,7 @@
 ## Страницы
 
 - [Главная](https://mpeg13.github.io/mfl-verstka/)
+- [МФЛ 1.3 «Стадион-навигатор»](https://mpeg13.github.io/mfl-verstka/v13/) — новый вариант главной
 - [Игровой центр](https://mpeg13.github.io/mfl-verstka/game-center/)
 - [MFL Predict](https://mpeg13.github.io/mfl-verstka/predict/)
 - [МФЛ Арена](https://mpeg13.github.io/mfl-verstka/arena/) — виртуальный матч 6×6
