@@ -4890,6 +4890,7 @@ function flipPopup(id){
   var title = null;
   var iframe = null;
   var fallback = null;
+  var frameLoaded = false;
 
   function buildOverlay() {
     overlay = document.createElement('div');
@@ -4948,6 +4949,7 @@ function flipPopup(id){
     if (fallbackLink) fallbackLink.href = url.href;
 
     iframe.addEventListener('load', function () {
+      frameLoaded = true;
       settleFallback(false);
     });
 
@@ -4964,14 +4966,9 @@ function flipPopup(id){
 
   function checkFrame() {
     if (!overlay || overlay.hidden) return;
-    var broken = false;
-    try {
-      var doc = iframe.contentDocument;
-      if (!doc || !doc.body || !doc.body.childElementCount) broken = true;
-    } catch (e) {
-      broken = true;
-    }
-    settleFallback(broken);
+    // contentDocument у file://-iframe недоступен (cross-origin), поэтому
+    // ориентируемся на событие load: пришло — страница отрисовалась.
+    settleFallback(!frameLoaded);
   }
 
   function setDevice(key) {
@@ -5028,7 +5025,7 @@ function flipPopup(id){
       if (closeButton) closeButton.focus();
     });
 
-    setTimeout(checkFrame, 1800);
+    setTimeout(checkFrame, 3500);
   }
 
   function closePreview() {
